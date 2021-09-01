@@ -6,3 +6,5 @@
 
 ## Inside Jacobin VM (and the Oracle JVM)
 [Handling command-line options](https://github.com/platypusguy/jacobin/wiki/Command-line-Processing)
+
+## Links to OpenJDK JVM source code (for future reference)
