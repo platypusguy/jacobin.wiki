@@ -22,9 +22,22 @@ The initial handling of the command-line interface (CLI) is in [`jvm/cli.go`](ht
 ## Classloader
 A classloader consists of a utility that parses a class file into useful fields, does some format checking, and places the parsed and checked data into the method area of the JVM. Jacobin's classloading is done in the [`classloader`](https://github.com/platypusguy/jacobin/tree/main/src/classloader) module. The heavy lifting is done by [`classloader.go`](https://github.com/platypusguy/jacobin/blob/main/src/classloader/classloader.go), which begins with many of the data structures used in classloading and then has a variety of different functions for loading a class. The most important of these is `loadClassFromFile()`. 
 
-`loadClassFromFile()` calls `parseAndLoadClass()`. This function calls the class-file parser (`parse()` in [`parser.go`](https://github.com/platypusguy/jacobin/blob/main/src/classloader/parser.go)), then format-checks the parsed file via a call to `formatCheckClass()` in [`formatCheck.go`](https://github.com/platypusguy/jacobin/blob/main/src/classloader/formatCheck.go), and if all is successful, posts the parsed and checked data to the method area.
+`loadClassFromFile()` calls `parseAndLoadClass()`. This function calls the class-file parser (`parse()` in [`parser.go`](https://github.com/platypusguy/jacobin/blob/main/src/classloader/parser.go)), then format-checks the parsed file via a call to `formatCheckClass()` in [`formatCheck.go`](https://github.com/platypusguy/jacobin/blob/main/src/classloader/formatCheck.go), and if all is successful, posts the parsed and format-checked data to the method area.
 
 In addition to loading the classes of the app, Jacobin (like the OpenJDK JVM) pre-loads a series of base classes from the JDK, which cover basic Java functionality. The location of those classes is specified by the `JACOBIN_HOME` environmental variable. This is handled by `LoadBaseClasses()` in [`classloader.go`](https://github.com/platypusguy/jacobin/blob/main/src/classloader/classloader.go). 
+
+Another set of classes is preloaded, namely the classes referenced by the main application class. These are preloaded by `LoadReferencedClasses()` in `classloader.go`. It is called at program start-up by `JVMrun()` in [`jvmStart.go`](https://github.com/platypusguy/jacobin/blob/main/src/jvm/jvmStart.go), which is the main line that drives Jacobin. This preloading is done in parallel with the execution of the main class, via the use of a channel and a wait group. (Note: originally this parallelization was a proof of concept and the idea was to also parallelize the preloading of the base classes. However, on standard hardware, the roughly 1400 base classes load in Jacobin in less than 500ms, so it's no clear that parallelizing would add much in terms of performance, although it's certainly something to explore whenever optimization becomes a primary goal.)
+
+Parsing the class file, as mentioned above, is driven by (`parse()` in [`parser.go`](https://github.com/platypusguy/jacobin/blob/main/src/classloader/parser.go). The class file consists of three main parts: some basic fields, the constant pool, and the attribute area. Java methods are attributes and found in the attribute area. `parse()` parses the initial fields. The constant pool (uniformly referred to in the code as `CP`) is parsed in [`cpParser.go`](https://github.com/platypusguy/jacobin/blob/main/src/classloader/cpParser.go) At present, the parsing of the CP should be complete and all Java 11 record types are parsed as completely as needed for Jacobin. The code, however, is cumbersome due to go's lack of support for generics (even the basic generics in go 1.18 don't satisfy the needs of the CP parser). If need arises, this page can be expanded to explain how the CP data is parsed and, especially, how its data is stored for fast access.
+
+Methods are complex attributes in Java. They are parsed by `ParseMethods()` in [`classloader/methodParser.go`](https://github.com/platypusguy/jacobin/blob/main/src/classloader/methodParser.go). Despite being attributes themselves, methods have attributes. These are incompletely parsed at present--sufficiently for Jacobin to function properly, but not enough to provide advanced features, such as debugging, etc.
+
+Several class-file attributes of at present secondary importance are not parsed. These include attributes relating to annotations, modules, packages, etc.
+
+&#10066; pre-load classes from Java 11 SDK, rather than from unzipped classes in JACOBIN_HOME (required). This will also close [GitHub issue #7](https://github.com/platypusguy/jacobin/issues/7)\
+&#10066; parse all remaining class and method attributes (eventually, not a priority)
+
+
 
  
 
