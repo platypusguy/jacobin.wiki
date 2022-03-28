@@ -62,8 +62,16 @@ Eventually, when the class-specific MTable equivalent is added to Jacobin, it mi
 [JACOBIN-120](https://jacobin.myjetbrains.com/youtrack/issue/JACOBIN-120) (calling a superclass method), but it might well deserve its own entry in the task list. 
 
 &#10066; Design per-class MTables when implementing calls to superclass methods\
-&#10066; Decide what to about the two kinds of MTables
+&#10066; Decide what to about the two kinds of MTables\
+&#10066; If the universal MTable model is retained, consider preloading all the main() class's methods into it, per [`JACOBIN-121`](https://jacobin.myjetbrains.com/youtrack/issue/JACOBIN-121)
  
+## Execution engine
+
+The Jacobin execution, like the OpenJDK's, consists of one or more executing threads, each operating on a stack of frames, each of which represents a call to a method. Each method is executed by sequentially executing the bytecodes. If the method calls another method, a new frame is created and pushed onto the frame stack and execution begins on the bytecode of the called method. When the called method exits, the frame is popped off the stack and execution resumes on the bytecode after the method call. When all the frames in the stack of the main() thread have been popped off, the program exits and the JVM shuts down. 
+
+In Jacobin, the execution engine's parts (except for the MTable) are primarily in the 
+[`jvm` module](https://github.com/platypusguy/jacobin/tree/main/src/jvm), with some elements also located in the ['thread
+
 
 
 
