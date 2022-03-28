@@ -45,6 +45,17 @@ The format-checking performed by the Jacobin classloader both exceeds the JVM sp
 &#10066; parse all remaining class and method attributes (eventually, not a priority)\
 &#10066; plan out the extent to which initialization, linking, and preparation steps need to be done and how to best sequence them (priority)
 
+### Java classes implemented in go
+
+The classloader contains several Java classes that have been partially implemented in go. For example, 
+[`javaPrintStream.go`](https://github.com/platypusguy/jacobin/blob/main/src/classloader/javaIoPrintStream.go) These classes are explained here. When developing a JVM from scratch, it's beneficial to implement some Java classes in the development language. For example, println() in Java is a complex set of operations. Because an incipient JVM engine might not have all the capabilities to perform these operations, yet still want to print messages to the console, it's customary to write `println()` in the JVM implementation language. This was done in `javaPrintStream.go`, which implements various forms of `println()`. The comments in that file explain the way this is implemented.
+
+The Java classes implemented in go are referred to as _go-style_ functions. (They would normally be called _native_ functions, but that is a term of art in Java, with a different meaning. Calling them _go-type_ functions doesn't work well either, as _type_ is an already overloaded word. _Style_ might not be the permanent way of referring to this. In fact, the open issue [JACOBIN-131](https://jacobin.myjetbrains.com/youtrack/issue/JACOBIN-131) refers to this naming problem for methods.)
+
+Go-style functions are loaded into Jacobin's [method table](https://github.com/platypusguy/jacobin/blob/main/src/classloader/mTable.go) (generally referred to as the MTable, or MT). The call to load the MTable with the go-style functions is made from the StartExec() function, which is where the actual bytecode execution begins. This is located in the `jvm` package in [`run.go`](https://github.com/platypusguy/jacobin/blob/main/src/jvm/run.go). The MTable is part of the execution engine but is in the `classloader` package due to dependency requirements that go imposes. The MTable holds the name of a function in fully qualified name form, a pointer to the function body, and a flag stating whether the function is Java-style or go-style. The first time a function is searched for by the execution engine, a pointer to it is placed in the MTable. On future look-ups, the engine checks the MTable first before doing the slower search through the class data. Because the engine _always_ checks the MTable for a method, inserting the go-style methods into it guarantees they, rather than their Java counterparts, will always be executed.
+
+The use of go-style substitutes for Java functions should also have performance benefits, and so it's likely to continue in use even after the initial stages of Jacobin are complete.
+
 
 
  
