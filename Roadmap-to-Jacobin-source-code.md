@@ -70,7 +70,15 @@ Eventually, when the class-specific MTable equivalent is added to Jacobin, it mi
 The Jacobin execution, like the OpenJDK's, consists of one or more executing threads, each operating on a stack of frames, each of which represents a call to a method. Each method is executed by sequentially executing the bytecodes. If the method calls another method, a new frame is created and pushed onto the frame stack and execution begins on the bytecode of the called method. When the called method exits, the frame is popped off the stack and execution resumes on the bytecode after the method call. When all the frames in the stack of the main() thread have been popped off, the program exits and the JVM shuts down. 
 
 In Jacobin, the execution engine's parts (except for the MTable) are primarily in the 
-[`jvm` module](https://github.com/platypusguy/jacobin/tree/main/src/jvm), with some elements also located in the ['thread
+[`jvm`](https://github.com/platypusguy/jacobin/tree/main/src/jvm) module, with some elements also located in the 
+[`thread`](https://github.com/platypusguy/jacobin/tree/main/src/thread) module and the 
+[`frames`](https://github.com/platypusguy/jacobin/tree/main/src/frames) module.
+
+### Threads
+Threads are simple data structures, containing a few fields of metadata and a pointer to the frame stack, known as the JVM stack. Threads are created and then added to the a linked list of threads `globals.Threads` in [`globals.go`](https://github.com/platypusguy/jacobin/blob/main/src/globals/globals.go) in the [`globals`](https://github.com/platypusguy/jacobin/tree/main/src/globals) module, which is simply a repository for select global data. The `MainThread` (the one with the `main()` method is created in the `StartExec()` function in 
+[`jvm\run.go`](https://github.com/platypusguy/jacobin/blob/main/src/jvm/run.go).
+
+
 
 
 
