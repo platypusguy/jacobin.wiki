@@ -61,7 +61,7 @@ Note that this MTable is JVM-wide: all executed functions are cached in it. This
 Eventually, when the class-specific MTable equivalent is added to Jacobin, it might make sense to get rid of the present MTable setup. It's not clear what exactly should be done and what the performance impacts are/would be. This will need to be addressed when handling task 
 [JACOBIN-120](https://jacobin.myjetbrains.com/youtrack/issue/JACOBIN-120) (calling a superclass method), but it might well deserve its own entry in the task list. 
 
-&#10066; Design per-class MTables when implementing calls to superclass methods
+&#10066; Design per-class MTables when implementing calls to superclass methods\
 &#10066; Decide what to about the two kinds of MTables
  
 
