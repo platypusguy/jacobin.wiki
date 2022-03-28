@@ -75,8 +75,13 @@ In Jacobin, the execution engine's parts (except for the MTable) are primarily i
 [`frames`](https://github.com/platypusguy/jacobin/tree/main/src/frames) module.
 
 ### Threads
-Threads are simple data structures, containing a few fields of metadata and a pointer to the frame stack, known as the JVM stack. Threads are created and then added to the a linked list of threads `globals.Threads` in [`globals.go`](https://github.com/platypusguy/jacobin/blob/main/src/globals/globals.go) in the [`globals`](https://github.com/platypusguy/jacobin/tree/main/src/globals) module, which is simply a repository for select global data. The `MainThread` (the one with the `main()` method is created in the `StartExec()` function in 
+Threads are simple data structures, defined in [`jvmThread.go`](https://github.com/platypusguy/jacobin/blob/main/src/thread/jvmThread.go) containing a few fields of metadata and a pointer to the frame stack, known as the JVM stack. Threads are created and then added to the a linked list of threads `globals.Threads` in [`globals.go`](https://github.com/platypusguy/jacobin/blob/main/src/globals/globals.go) in the [`globals`](https://github.com/platypusguy/jacobin/tree/main/src/globals) module, which is simply a repository for select global data. The `MainThread` (the one with the `main()` method is created in the `StartExec()` function in 
 [`jvm\run.go`](https://github.com/platypusguy/jacobin/blob/main/src/jvm/run.go).
+
+### Frames
+Frames are more complex data structures, defined in [`frames.go`](https://github.com/platypusguy/jacobin/blob/main/src/frames/frames.go). They contain all the needed execution environment for the present executing method. In addition to expected metadata (thread number, method name, pointer to the CP for this class, etc.), a frame contains the local variables, the operand stack, and the program counter (PC), which holds the location of the currently executing bytecode. 
+
+The local variables and the nodes of the operand stack in Jacobin are all 64 bits wide. In the OpenJDK, these values are all 32 bits wide. Using 64 bits avoids some complexities. For example, 64-bit values on the OpenJDK stack take two 32-bit slots. To get the value, the two slots have to be soldered together. In go, that's not an easy or fast process. The disadvantage of this approach is the need to implement the bytecodes so that they emulate the operations on 32-bit values and split 64-bit values. 
 
 
 
