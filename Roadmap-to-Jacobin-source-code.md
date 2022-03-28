@@ -56,7 +56,7 @@ Go-style functions are loaded into Jacobin's [method table](https://github.com/p
 
 The use of go-style substitutes for Java functions should also have performance benefits--in essence, it acts as a method cache--and so it's likely to continue in use even after the initial stages of Jacobin are complete.
 
-Note that this MTable is JVM-wide: all executed functions are cached in it. This is _not_ how the MTable is usually implemented. More commonly, it's a per-class structure holding caching the functions addresses for that class _and_ for all the methods in that class's superclasses. This form of the MTable enables a look up of all possible methods a class can execute without forcing the engine to climb the hierarchy of superclasses. 
+Note that this MTable is JVM-wide: all executed functions are cached in it. This is _not_ how the MTable is usually implemented. More commonly, it's a per-class structure holding the functions addresses for that class _and_ for all the methods in that class's superclasses. This form of the MTable enables a look up of all possible methods a class can execute without forcing the engine to climb the hierarchy of superclasses. 
 
 Eventually, when the class-specific MTable equivalent is added to Jacobin, it might make sense to get rid of the present MTable setup. It's not clear what exactly should be done and what the performance impacts are/would be. This will need to be addressed when handling task 
 [JACOBIN-120](https://jacobin.myjetbrains.com/youtrack/issue/JACOBIN-120) (calling a superclass method), but it might well deserve its own entry in the task list. 
