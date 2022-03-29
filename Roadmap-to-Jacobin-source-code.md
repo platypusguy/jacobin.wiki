@@ -81,9 +81,17 @@ Threads are simple data structures, defined in [`jvmThread.go`](https://github.c
 ### Frames
 Frames are more complex data structures, defined in [`frames.go`](https://github.com/platypusguy/jacobin/blob/main/src/frames/frames.go). They contain all the needed execution environment for the present executing method. In addition to expected metadata (thread number, method name, pointer to the CP for this class, etc.), a frame contains the local variables, the operand stack, and the program counter (PC), which holds the location of the currently executing bytecode. 
 
-The local variables and the nodes of the operand stack in Jacobin are all 64 bits wide. In the OpenJDK, these values are all 32 bits wide. Using 64 bits avoids some complexities. For example, all primitives as well as pointers to objects can fit in the same-sized value. One size fits all, making many operations straightforward; for example, passing arguments to methods. (In the handling of go-style functions, they receive an array of 64-bit values equivalent in size to the number of arguments to be passed. 
+The local variables and the nodes of the operand stack in Jacobin are all 64 bits wide. In the OpenJDK, these values are all 32 bits wide. Using 64 bits avoids some complexities. For example, all primitives as well as pointers to objects can fit in the same-sized value. One size fits all, making many operations straightforward; for example, passing arguments to methods: In the handling of go-style functions, the functions are passed an array of 64-bit values, which can be zero-sized if there are no args to pass in. 
 
- For example, 64-bit values on the OpenJDK stack take two 32-bit slots. To get the value, the two slots have to be soldered together. In go, that's not an easy or fast process. The disadvantage of this approach is the need to implement the bytecodes so that they emulate the operations on 32-bit values and split 64-bit values. 
+This design avoids a problem facing 64-bit values on the OpenJDK's operand stacks, which take up two 32-bit slots. To get the value, the two slots have to be soldered together. In go, that's not an easy or fast process. The 64-bit Jacobin approach does require care in certain operations involving longs and doubles so that they match what the OpenJDK does.
+
+Frames in Jacobin each have their own program counter (PC). This is a slight variation from the OpenJDK JVM, which uses a single program counter in the thread metadata and updates it each time a frame is popped or removed. Keeping the PC with the frame makes tracking easier. 
+
+The frame stack is not implemented as a stack, but as a linked list. The current frame is always the head node. New frames are pushed to the head and deleted there, which makes the next node the head node. It is defined in 
+[`frames.go`](https://github.com/platypusguy/jacobin/blob/main/src/frames/frames.go) and called for the main thread in `StartExec()` in 
+[`jvm\run.go`](https://github.com/platypusguy/jacobin/blob/main/src/jvm/run.go)
+
+
 
 
 
