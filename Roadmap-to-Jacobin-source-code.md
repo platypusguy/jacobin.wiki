@@ -91,7 +91,23 @@ The frame stack is not implemented as a stack, but as a linked list. The current
 [`frames.go`](https://github.com/platypusguy/jacobin/blob/main/src/frames/frames.go) and called for the main thread in `StartExec()` in 
 [`jvm\run.go`](https://github.com/platypusguy/jacobin/blob/main/src/jvm/run.go)
 
+### Bytecode execution
 
+When a method is loaded into a frame, bytecodes are executed sequentially unless there are jump instructions. The execution is done via a large switch statement in `runFrame()` in [`jvm\run.go`](https://github.com/platypusguy/jacobin/blob/main/src/jvm/run.go) with one branch for each bytecode. These operations are largely unremarkable, except for method invocation. 
+
+When a method is invoked (see `invokestatic` or `invokevirtual` bytecodes), the method is looked up in the MTable. If it's a go-style function, `runGmethod()` in [`goFunctionExect.go`](https://github.com/platypusguy/jacobin/blob/main/src/jvm/goFunctionExec.go) is called. This creates a new frame for the function, pushes it onto the frame stack, and begins execution of the go-style function. This execution is still done via the `runFrame()` method, which identifies the frame as pertaining to a go-style function and calls `runGframe()` in 
+[`goFunctionExect.go`](https://github.com/platypusguy/jacobin/blob/main/src/jvm/goFunctionExec.go). It returns any return value from the called function and an error code. 
+
+If the function returns a value, it is place on the operand stack of the calling function. This is done in `runFrame()`. Essentially, the code reaches into the next lowest frame in the frame stack and places the returned value on the operand stack. This is done with this slightly hairy code:
+
+`if retval != nil {`\
+  `  f = fs.Front().Next().Value.(*frames.Frame)`\
+  `  push(f, retval.(int64))`\
+`}`
+
+Note the benefit of normalizing values to 64 bits. Java functions (and hence go-style functions) can return at most one value. By having all values normalized to 64 bits, any returned value can be pushed without regard to its type.
+ 
+At present, all go-style functions are _terminal_ functions, in that they do not call other JVM-based functions, whether Java-style functions or go-style. So, when the go-style function returns, the frame is popped off the stack and processing resumes at the next bytecode after the original method call in `runFrame()`. 
 
 
 
