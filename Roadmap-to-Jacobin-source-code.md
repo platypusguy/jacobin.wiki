@@ -98,7 +98,7 @@ When a method is loaded into a frame, bytecodes are executed sequentially unless
 When a method is invoked (see `invokestatic` or `invokevirtual` bytecodes), the method is looked up in the MTable. If it's a go-style function, `runGmethod()` in [`goFunctionExect.go`](https://github.com/platypusguy/jacobin/blob/main/src/jvm/goFunctionExec.go) is called. This creates a new frame for the function, pushes it onto the frame stack, and begins execution of the go-style function. This execution is still done via the `runFrame()` method, which identifies the frame as pertaining to a go-style function and calls `runGframe()` in 
 [`goFunctionExect.go`](https://github.com/platypusguy/jacobin/blob/main/src/jvm/goFunctionExec.go). It returns any return value from the called function and an error code. 
 
-If the function returns a value, it is place on the operand stack of the calling function. This is done in `runFrame()`. Essentially, the code reaches into the next lowest frame in the frame stack and places the returned value on the operand stack. This is done with this slightly hairy code:
+If the function returns a value, it is place on the operand stack of the calling function. This is done in `runFrame()`. Essentially, the code reaches into the next lowest frame in the frame stack and places the returned value on the operand stack. This is done with this code (where `fs` is the frame stack):
 
 `if retval != nil {`\
   `  f = fs.Front().Next().Value.(*frames.Frame)`\
@@ -108,6 +108,18 @@ If the function returns a value, it is place on the operand stack of the calling
 Note the benefit of normalizing values to 64 bits. Java functions (and hence go-style functions) can return at most one value. By having all values normalized to 64 bits, any returned value can be pushed without regard to its type.
  
 At present, all go-style functions are _terminal_ functions, in that they do not call other JVM-based functions, whether Java-style functions or go-style. So, when the go-style function returns, the frame is popped off the stack and processing resumes at the next bytecode after the original method call in `runFrame()`. 
+
+If the method being called is a Java-style function (the majority of cases), the logic takes place directly in the switch statement's section for the invoking bytecode. A new frame is created and any passed-in arguments are popped off the operand stack of the calling function and placed into the called method's local variables. `runFrame()` is then called (this is a recursive call) and frame handling as well as returned variables are handled as they are with go-style functions described above.
+
+At present, Jacobin does not handle exceptions, so execution proceeds safely and predictably as described here. Test program `Hello3.java` is a proof of concept of multiple levels of method calls. 
+
+&#10066; Implement invokespecial\
+&#10066; Implement remaining bytecodes\
+&#10066; Implement exceptions
+
+## Testing
+
+
 
 
 
