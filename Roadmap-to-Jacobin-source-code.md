@@ -128,7 +128,7 @@ Beyond the unit tests are Jacobin's integration tests, which test a run of Jacob
 
 `go test -short .\...`
 
-Eventually, Jacobin will be tested against standard JVM test suites, likely starting with the [Malva test suite](https://github.com/jatovm/malva) and progressing to the Oracle TCK test suites. 
+Eventually, Jacobin will be tested against standard JVM test suites, likely starting with the [Malva test suite](https://github.com/jatovm/malva), [Eclipse Aqavit](https://projects.eclipse.org/projects/adoptium.aqavit) and progressing to the Oracle TCK test suites. 
 
 [Note: this description is accurate as of March 2022.]
 
