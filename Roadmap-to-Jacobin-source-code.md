@@ -30,7 +30,7 @@ Another set of classes is preloaded, namely the classes referenced by the main a
 
 Parsing the class file, as mentioned above, is driven by `parse()` in
  [`parser.go`](https://github.com/platypusguy/jacobin/blob/main/src/classloader/parser.go). The class file consists of three main parts: some basic fields, the constant pool, and the attribute area. Java methods are attributes and found in the attribute area. `parse()` parses the initial fields. The constant pool (uniformly referred to in the code as `CP`) is parsed in
- [`cpParser.go`](https://github.com/platypusguy/jacobin/blob/main/src/classloader/cpParser.go) At present, the parsing of the CP should be complete and all Java 11 record types are parsed as completely as needed for Jacobin. The code, however, is cumbersome due to go's lack of support for generics (even the basic generics in go 1.18 don't satisfy the needs of the CP parser). If need arises, this page can be expanded to explain how the CP data is parsed and, especially, how its data is stored for fast access.
+ [`cpParser.go`](https://github.com/platypusguy/jacobin/blob/main/src/classloader/cpParser.go) At present, the parsing of the CP should be complete and all Java record types are parsed as completely as needed for Jacobin. The code, however, is cumbersome due to go's lack of support for generics (even the basic generics in go 1.18 don't satisfy the needs of the CP parser). If need arises, this page can be expanded to explain how the CP data is parsed and, especially, how its data is stored for fast access.
 
 Methods are complex attributes in Java. They are parsed by `ParseMethods()` in 
 [`classloader/methodParser.go`](https://github.com/platypusguy/jacobin/blob/main/src/classloader/methodParser.go). Despite being attributes themselves, methods have attributes. These are incompletely parsed at present--sufficiently for Jacobin to function properly, but not enough to provide advanced features, such as debugging, etc.
@@ -40,7 +40,7 @@ Several class-file attributes of at present secondary importance are not parsed.
 The format-checking performed by the Jacobin classloader both exceeds the JVM spec in some ways and is incomplete in other ways. The goal of format checking is to make sure that the class file has not been accidentally altered. It's an integrity check done by validating data fields against each other, validating sequences of items, data ranges, etc. It's required of all classes. _Validation_, in JVM terms, is a separate process that entails more advanced checking to make sure that there is no malicious insertion of code. Per the JVM spec, class files are validated at various points in the initialization process (except for classes taken from the JDK/JRE, which are presumed to not be malicious.) Jacobin presently does very few of these checks and assumes any class it executes is legitimate. 
 
 
-&#10066; pre-load classes from Java 11 SDK, rather than from unzipped classes in `JACOBIN_HOME` (required). This will also close 
+&#10066; pre-load classes from Java SDK, rather than from unzipped classes in `JACOBIN_HOME` (required). This will also close 
 [GitHub issue #7](https://github.com/platypusguy/jacobin/issues/7)\
 &#10066; parse all remaining class and method attributes (eventually, not a priority)\
 &#10066; plan out the extent to which initialization, linking, and preparation steps need to be done and how to best sequence them (priority)
