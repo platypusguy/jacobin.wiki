@@ -1,3 +1,8 @@
+## JVM Class internals
+[How a loaded class looks inside the JVM](https://hg.openjdk.org/jdk8u/jdk8u/hotspot/file/tip/src/share/vm/oops/instanceKlass.hpp#l43)
+
+[Object header: the Mark field](https://hg.openjdk.org/jdk8/jdk8/hotspot/file/87ee5ee27509/src/share/vm/oops/markOop.hpp)
+
 ## Char sets
 
 [How the JDK chooses char sets](https://github.com/openjdk/jdk/blob/7fc8540907e8e7483ad5729ea416167810aa8747/src/java.base/share/classes/java/nio/charset/Charset.java#L609-L622)
