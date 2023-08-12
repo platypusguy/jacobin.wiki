@@ -1,2 +1,5 @@
-v. 0.4.0 Started 11 Aug 2023, Golang v. 1.21
-============================================
+**v. 0.4.0** Started: 11 Aug 2023
+
+
+
+Migration to golang v. 1.21 (JACOBIN-330)
