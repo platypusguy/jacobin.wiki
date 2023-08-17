@@ -21,6 +21,8 @@ https://github.com/openjdk/jdk/blob/a1c942c02b65a7fc2a837d2bb43fa134dadcad11/src
 https://github.com/openjdk/jdk/blob/739769c8fc4b496f08a92225a12d07414537b6c0/src/java.base/share/native/libjava/System.c#L121
 The sun.jnu.encoding property is set to the same value as file.encoding, except on MacOS where they are both hardcoded to UTF-8.
 
+## JVM data items
+[Java types](src/jdk.internal.vm.ci/share/classes/jdk.vm.ci.meta/src/jdk/vm/ci/meta/JavaKind.java)
 ## Bytecode Interpreter
 [Main directory on Github](https://github.com/openjdk/jdk/tree/master/src/hotspot/share/interpreter)
 
