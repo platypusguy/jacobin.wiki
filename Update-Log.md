@@ -2,4 +2,4 @@
 
 * Migration to golang v. 1.21 (JACOBIN-330)
 * Implemented static initializer blocks (JACOBIN-339)
-* Added method table to classes (JACOBIN-345)
+* Added a method-lookup table to class instances (JACOBIN-345)
