@@ -3,3 +3,4 @@
 * Migration to golang v. 1.21 (JACOBIN-330)
 * Implemented static initializer blocks (JACOBIN-339)
 * Added a method-lookup table to class instances (JACOBIN-345)
+* Added detailed dump of JVM frame stack on errors (JACOBIN-360)
