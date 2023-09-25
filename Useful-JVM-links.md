@@ -2,12 +2,22 @@
 ## Hotspot JVM Runtime
 [Main JVM runtime directory](https://github.com/platypusguy/jdk/tree/master/src/jdk.hotspot.agent/share/classes/sun/jvm/hotspot/runtime)
 
+[JVM properties and debugging routines](https://github.com/platypusguy/jdk/blob/master/src/jdk.hotspot.agent/share/classes/sun/jvm/hotspot/runtime/VM.java)
+
+### Bytecode Interpreter
+[Main directory on Github](https://github.com/openjdk/jdk/tree/master/src/hotspot/share/interpreter)
+
+[Actual bytecode interpreter](https://github.com/openjdk/jdk/blob/master/src/hotspot/share/interpreter/zero/bytecodeInterpreter.cpp) (C++)
+
 ## JVM Class internals
 [How a loaded class looks inside the JVM](https://hg.openjdk.org/jdk8u/jdk8u/hotspot/file/tip/src/share/vm/oops/instanceKlass.hpp#l43)
 
 [Anatomy of object headers](https://openjdk.org/jeps/450)
 
 [Object header: the Mark field (code)](https://hg.openjdk.org/jdk8/jdk8/hotspot/file/87ee5ee27509/src/share/vm/oops/markOop.hpp)
+
+## JVM data items
+[Java types](src/jdk.internal.vm.ci/share/classes/jdk.vm.ci.meta/src/jdk/vm/ci/meta/JavaKind.java)
 
 ## Char sets
 
@@ -25,15 +35,11 @@ https://github.com/openjdk/jdk/blob/a1c942c02b65a7fc2a837d2bb43fa134dadcad11/src
 https://github.com/openjdk/jdk/blob/739769c8fc4b496f08a92225a12d07414537b6c0/src/java.base/share/native/libjava/System.c#L121
 The sun.jnu.encoding property is set to the same value as file.encoding, except on MacOS where they are both hardcoded to UTF-8.
 
-## JVM data items
-[Java types](src/jdk.internal.vm.ci/share/classes/jdk.vm.ci.meta/src/jdk/vm/ci/meta/JavaKind.java)
-## Bytecode Interpreter
-[Main directory on Github](https://github.com/openjdk/jdk/tree/master/src/hotspot/share/interpreter)
-
-[Actual bytecode interpreter](https://github.com/openjdk/jdk/blob/master/src/hotspot/share/interpreter/zero/bytecodeInterpreter.cpp) (C++)
-
 ## Logging
 [JSR 51](https://jcp.org/aboutJava/communityprocess/review/jsr047/spec.pdf) which set out the basic logging capabilities
+
+## Libraries
+[jdk.misc.Unsafe](https://github.com/openjdk/jdk/blob/master/src/java.base/share/classes/jdk/internal/misc/Unsafe.java)
 
 ## Benchmark suites (for the future)
 [DaCapo JVM tests with apps](https://github.com/dacapobench/dacapobench/releases/tag/23.8-chopin-RC1)
