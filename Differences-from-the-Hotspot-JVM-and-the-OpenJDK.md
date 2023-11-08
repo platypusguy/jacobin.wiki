@@ -1,7 +1,7 @@
 ## Command line:
 
 * Syntax for running a JAR file is the same. 
-* Syntax for running a class: the file requires the .class extension. For example: `jacobin main.class` Benefit: you can run any class from any directory (whereas the JDK requires specific a specific directory for the class file. Not Jacobin.)
+* Syntax for running a class: the file requires the .class extension. For example: `jacobin main.class` Benefit: you can run any class from any directory (whereas the JDK requires a specific directory for the class file. Not Jacobin.)
 
 ## Libraries:
 
