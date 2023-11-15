@@ -24,6 +24,17 @@ Of these, `java.lang.RuntimeException` and `java.lang.Exception` are primarily c
 
 [`Throwable`](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Throwable.html) is the superclass for both exceptions and errors. It consists of five constructors and 13 methods. Its primary actions are to get and store the data for a stack trace. It also handles the special case in which a `Throwable` is being thrown by another `Throwable` and handles how to reflect that in the stack trace.
 
+That stack trace is an array of `java.lang.StackTraceElement`entries. These [entries](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/StackTraceElement.html) are simply collections of fields:
+* `String classLoaderName,`
+* `String moduleName,`
+* `String moduleVersion,`
+* `String declaringClass,`
+* `String methodName,`
+* `String fileName,`
+* `int lineNumber`
 
+One `StackTraceElement` is generated for each frame in the JVM stack at the time the throw occurs. 
+
+Ultimately, after `Throwable` has created the array of `StackTraceElement` entries, it goes back down the long line of constructors and we end up back at `NullPointerException` with a `Throwable` that contains the stack data, and that `Throwable` (being a superclass) is contained within the `NullPointerException` object.
 
 
