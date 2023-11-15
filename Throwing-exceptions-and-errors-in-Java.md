@@ -22,7 +22,9 @@ Of these, `java.lang.RuntimeException` and `java.lang.Exception` are primarily c
 
 ## java.lang.Throwable
 
-[`Throwable`](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Throwable.html) is the superclass for both exceptions and errors. It consists of five constructors and 13 methods. Its primary actions are to get and store the data for a stack trace. It also handles the special case in which a `Throwable` is being thrown by another `Throwable` and handles how to reflect that in the stack trace.
+[`Throwable`](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Throwable.html) is the superclass for both exceptions and errors. It consists of five constructors and 13 methods. Its primary responsibility, which is performed in its constructors, is to get and store the data for a stack trace. 
+
+It also handles the special case in which a `Throwable` is being thrown by another `Throwable` and handles how to reflect that in the stack trace.
 
 That stack trace is an array of `java.lang.StackTraceElement`entries. These [entries](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/StackTraceElement.html) are simply collections of fields:
 * `String classLoaderName,`
@@ -35,6 +37,7 @@ That stack trace is an array of `java.lang.StackTraceElement`entries. These [ent
 
 One `StackTraceElement` is generated for each frame in the JVM stack at the time the throw occurs. 
 
-Ultimately, after `Throwable` has created the array of `StackTraceElement` entries, it goes back down the long line of constructors and we end up back at `NullPointerException` with a `Throwable` that contains the stack data, and that `Throwable` (being a superclass) is contained within the `NullPointerException` object.
+Ultimately, instantiating a `NullPointerException` gets an empty `Throwable` that has been recast all the way down to the subclass. Then, `NullPointerException`'s constructor is called. This goes back up to `Throwable`, which fills in the stack entries in the array of `java.lang.StackTraceElement`s. 
 
+A pointer to that filled-in `NullPointerException` is then placed on the stack and the `ATHROW` bytecode is executed, as described above. 
 
