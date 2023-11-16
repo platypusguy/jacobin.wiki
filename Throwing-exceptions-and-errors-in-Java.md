@@ -37,7 +37,7 @@ That stack trace is an array of `java.lang.StackTraceElement`entries. These [ent
 
 One `StackTraceElement` is generated for each frame in the JVM stack at the time the throw occurs. 
 
-Ultimately, instantiating a `NullPointerException` gets an empty `Throwable` that has been recast all the way down to the subclass. Then, `NullPointerException`'s constructor is called. This goes back up to `Throwable`, which fills in the stack entries in the array of `java.lang.StackTraceElement`s. 
+Ultimately, instantiating a `NullPointerException` results in an empty `Throwable` that has been recast all the way down to the subclass. Then, `NullPointerException`'s constructor is called. This goes back up to `Throwable`, which fills in the stack entries in the array of `java.lang.StackTraceElement`s. 
 
 A pointer to that filled-in `NullPointerException` is then placed on the stack and the `ATHROW` bytecode is executed, as described above. 
 
