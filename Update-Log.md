@@ -4,3 +4,4 @@
 * Implemented static initializer blocks (JACOBIN-339)
 * Added a method-lookup table to class instances (JACOBIN-345)
 * Added detailed dump of JVM frame stack on errors (JACOBIN-360)
+* Added ATHROW bytecode, handling of uncaught exceptions with source line # (JACOBIN-401, JACOBIN-415)
