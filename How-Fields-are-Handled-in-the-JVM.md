@@ -2,8 +2,8 @@
 
 Fields in Java can be divided into roughly three categories: 
 * local variables (these occur and live inside a method), 
-* instance variables (fields that exist inside an instantiated class), 
-* class variables (which are static fields). 
+* instance variables (fields that exist inside an instantiated class, but are not local to a single method), 
+* class variables (that is, static fields). 
 
 Each of the three types is handled differently by Jacobin and most JVMs.
 
