@@ -21,4 +21,13 @@ Let's look at these various field types in greater detail
 
 Local variables are local to a method. They are created on the method's operand stack. So, if your method declares `int i`, then the JVM increases the stack by four bytes, which is where the `int` will be stored. When the method exits, the stack memory is reclaimed by the JVM and the local variabe `i` ceases to exist.
 
+If the local variable is a new object, then the object is created on the heap and the stack contains a pointer to the new object, rather than the object itself. (this is not universally true. Some optimizations involve moving the fields of the object on to the local stack, essentially inlining the object's fields.) When the method exits, the pointer to the object is destroyed. If no other pointers to the object exist, the object's memory will be reclaimed by garbage collection.
+
+Creation of local fields is very fast. The amount of memory to allocate on the stack for local fields is known at compile time, so the entries are created and initialized to their default values at method creation. No special bytecode instructions are needed for them to be created. 
+
+## Instance fields
+
+Intance variables are variables declared inside a class, but not local to a single method. These are created when a class is instantiated. Let's look at this process. When a class is instantiated, the class definition is fetched from the class file. It contains a table of sorts called the constant pool, which contains a wealth of details, including all the non-local fields (both static and instance fields) to create. From this data, the NEW bytecode allocates a structure containing the instance fields and references to the static fields. (I'll get into the static fields in the next section). 
+
+The instantiated class consists of a pointer to the struct of fields and a pointer to the constant pool. In most JVM implementations, including Jacobin, the instantiated object also contains a set of metadata fields, which are implementation-defined and typically not accessible to the developer without serious work.
 
