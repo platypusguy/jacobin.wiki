@@ -32,3 +32,12 @@ Intance variables are variables declared inside a class, but not local to a sing
 The instantiated class consists of a pointer to the struct of fields and a pointer to the class's constant pool. In most JVM implementations, including Jacobin, the instantiated object also contains a set of metadata fields, which are implementation-defined and typically not accessible to the developer. These fields include instantiation-specific data and items like a monitor (used for locking access to an object in concurrent operations).
 
 In an unoptimized situation, accessing an instance field requires several look-ups. The field is referred to in the bytecode instructions by the number of its entry in the constant pool. From that entry, you can get its name. With a pointer to the instantiate object and the name of the field, the JVM looks up the field in the instantiated object and performs some operation on it. The bytecodes for this are `GETFIELD` to get the value of the field and `PUTFIELD` to change the value of the field. In Jacobin, this field access uses a map that maps the name of the field (a string) to a pointer to the field. In optimized accesses, many of these derefernce steps are eliminated. 
+
+## Class fields
+Class fields are static fields. That is, they are created via the `static` keyword. They are treated uniquely inside the JVM. If a class definition has a static field in it, all instances of that class share one instance of that variable. For example, the Java String class contains the following line:
+
+`static final boolean COMPACT_STRINGS;`
+
+(This boolean tells the JVM whether Java Strings are compact strings. For many releases now, the default value is `true`). All instances of Java Strings refer to this single boolean value. If it were not final, any String could change it and it would be changed for all String instances. Static variables are accessed using the `GETSTATIC` and `PUTSTATIC` bytecodes. 
+
+Initializing class variables can involve tricky timing. For example, consider the static floating-point PI, which is a common math value (roughly 3.14159). If you have a main() that accesses PI, the constant must be initialized prior to that first instruction in main(). The JVM does this by moving initialization of class variables into a hidden method of many classes, called `<clinit>`. The 
