@@ -40,4 +40,10 @@ Class fields are static fields. That is, they are created via the `static` keywo
 
 (This boolean tells the JVM whether Java Strings are compact strings. For many releases now, the default value is `true`). All instances of Java Strings refer to this single boolean value. If it were not final, any String could change it and it would be changed for all String instances. Static variables are accessed using the `GETSTATIC` and `PUTSTATIC` bytecodes. 
 
-Initializing class variables can involve tricky timing. For example, consider the static floating-point PI, which is a common math value (roughly 3.14159). If you have a main() that accesses PI, the constant must be initialized prior to that first instruction in main(). The JVM does this by moving initialization of class variables into a hidden method of many classes, called `<clinit>`. The 
+Initializing class variables can involve tricky timing. For example, consider the static constant PI, which is a common math value (roughly 3.14159) that is a static double in `java.lang.Math`. If the first line of your main() method accesses PI, the constant must be initialized prior to that first access. The JVM does this by moving initialization of class variables into a hidden method, called `<clinit>`. This method is run at class instantiation before any other code, including constructors. You can add code to this class by putting it in a static initalization block, which is guaranteed to run before any other code. However, because it runs before any declared variables are created or any methods are called, it can access only static variables, which exist as of the instantiation of the first instance of a class.
+
+Because class fields are uniquely named and JVM-wide, in Jacobin we store all of them in a map, which maps the name as a string to a struct with two fields, one defining the type of variable, the other its value. (See [statics.go](https://github.com/platypusguy/jacobin/blob/main/src/statics/statics.go)) So, for example, PI would be:
+
+java.lang.Math.PI --> "D", 3.141592653589793
+
+When we instantiate a class with a static variable in it, 
