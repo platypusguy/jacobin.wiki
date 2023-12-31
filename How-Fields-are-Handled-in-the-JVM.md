@@ -46,4 +46,4 @@ Because class fields are uniquely named and JVM-wide, in Jacobin we store all of
 
 java.lang.Math.PI --> "D", 3.141592653589793
 
-When we instantiate a class with a static variable in it, 
+When Jacobin instantiates a class with a static variable in it, we prefix the field's type with the letter X, which flags that the field is static and to find its value in the statics table. In this way, there exists only the single instance of the field across all threads in the JVM.
