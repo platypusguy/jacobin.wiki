@@ -5,3 +5,10 @@
 * Added a method-lookup table to class instances (JACOBIN-345)
 * Added detailed dump of JVM frame stack on errors (JACOBIN-360)
 * Added ATHROW bytecode, handling of uncaught exceptions with source line # (JACOBIN-401, JACOBIN-415)
+
+### To finish by 11 Feb 2024
+* Catching exceptions 
+* Unified way of accessing fields in an object
+* If time permits: improving how statics are handled
+* More tests
+
