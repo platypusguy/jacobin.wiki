@@ -9,6 +9,7 @@
 **Aiming to complete by 11 Feb 2024** (ranked in priority order):
 1. * Catching exceptions (JACOBIN-401)
 2. * Unified way of accessing fields in an object (JACOBIN-414)
-3. * More tests (JACOBIN-418)
+3. * If time permits: Refine how an object reference is passed to native Golang functions (JACOBIN-427)
 4. * If time permits: improving how statics are handled (JACOBIN-399, JACOBIN-419, JACOBIN-428)
+And, as always, more tests!
 
