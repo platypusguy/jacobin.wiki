@@ -38,7 +38,7 @@ The sun.jnu.encoding property is set to the same value as file.encoding, except 
 ## Logging
 [JSR 51](https://jcp.org/aboutJava/communityprocess/review/jsr047/spec.pdf) which set out the basic logging capabilities
 
-## Compiler Internatls
+## Compiler Internals
 [How the compiler decides between TABLESWITCH and LOOKUPSWITCH bytecodes](https://github.com/openjdk/jdk/blob/bde7a7ae03f51360227c9757b2ab3ddbff4df908/src/jdk.compiler/share/classes/com/sun/tools/javac/jvm/Gen.java#L1320)
 
 ## Libraries
