@@ -1,24 +1,41 @@
 While we anticipated many of the difficulties we've faced writing Jacobin, one we didn't foresee is how much the JDK relies on native functions. For the time being, we've replaced those native functions with equivalents written in go. We call these gfunctions. While they're native, in the sense they're not executed inside the JVM proper, we don't call them "native functions," because we reserve that term for the JDK's native functions (written in C and C++), which we might eventually call from within Jacobin.
 
-## gfunction basics
+## gfunction anatomy
 
-gfunctions are executed in the interpreter similarly to Java methods. The function is looked up in the MTable (a large permanent cache containing all functions/methods that have been called). Each time a function is called that's not in the MTable, it's first added to the MTable and then executed. In order to have Jacobin use gfunctions used rather than the JDK's native functions, we preload all the gfunctions into the MTable at Jacobin startup. (see `MTableLoadNatives(MTable *classloader.MT)` in `gfunction.go`) 
+gfunctions are executed in the interpreter similarly to Java methods. The function is looked up in the MTable (a large permanent cache containing all functions/methods that have been called, see `mtable.go`). Each time a function is called that's not in the MTable, it's first added to the MTable and then executed. In order to have Jacobin use gfunctions used rather than the JDK's native functions, we preload all the gfunctions into the MTable at Jacobin startup. (see `MTableLoadNatives(MTable *classloader.MT)` in `gfunction.go`) 
+In the MTable, functions are defined as follows:
+```
+type MTentry struct {
+	Meth  MData // the method data
+	MType byte  // method type, G = Go method, J = Java method
+}
+```
+The `MData` (i.e., method data) for a gfunction is defined this way (see `gfunction.go`):
 
-Here is how a gfunction is defined (see `gfunction.go`):
+```
+   type GMeth struct {
+	ParamSlots   int
+	GFunction    func([]interface{}) interface{}
+	NeedsContext bool 
+   }
+```
+The items `ParamSlots` and `NeedsContext` are explained in the next section. `GFunction` is the function itself (in actual fact, it's a pointer to a function). As can be seen, all gfunctions have the same signature: they receive an array of empty interfaces (the go version of anything) and they return a single empty interface. Obviously, gfunctions that take no parameters are passed an empty array, and gfunctions that are declared void return `nil`.
 
-`    type GMeth struct {`
-	`ParamSlots   int`
-	`GFunction    func([]interface{}) interface{}`
-	`NeedsContext bool `
-    `}`
-
-When a gfunction is called, Jacobin looks it up in the MTable. It's found there and returns the entry, which has a "G" flag set, identifying it as a gfunction. The interpreter then sets up a frame for the gfunction and executes it. 
-
-All gfunctions have the same signature: they receive an array of `any` (the go alias for an empty interface) and they return a single instance of any. Obviously, gfunctions that take no parameters are passed an empty array, and gfunctions that are declared void return `nil`.
+When a gfunction is called, Jacobin first looks it up in the MTable. It's found there and returns the entry, which has its `MType` flag set to 'G', identifying it as a gfunction. Jacobin then sets up a apecial frame for the called gfunction and executes it. 
 
 ## Getting execution-context data
 
-Because gfunctions are native, they do not have the ability to access Jacobin's internal data items, unless those are specifically passed. However, because we want gfunctions to have the same number of parameters as their JDK counterparts, we don't pass execution-context data through the parameter list. Rather, if a gfunction requires access to the context data, a flag in its definition identifies this need (boolean `NeedsContext`, which defaults to false). When Jacobin is setting up the frame for execution of the gfunction, it checks this flag and if it's set to true, an additional parameter is appended to the array of passed parameters. (see `runGmethod()` in `goFunctionExec.go`) The gfunction know that context data is there because of the flag. 
+Because gfunctions are native, they do not have the ability to access Jacobin's internal data items, unless those are specifically passed. However, because we want gfunctions to have the same number of parameters as their JDK counterparts (see `ParamSlots` in previous code), we don't count execution-context data in the parameter list. Rather, if a gfunction requires access to the context data, the boolean `NeedsContext` (which defaults to false) is set to true. When Jacobin is setting up the frame for execution of the gfunction, it checks this flag and if it's set to true, an additional parameter is appended to the array of passed parameters. (see `runGmethod()` in `goFunctionExec.go`) The gfunction know that context data is there because of the flag. 
 
-The passed context data is a pointer to the frame stack for that particular thread. The presently executing function/method is always the one at that top of the stack (which is implemented in Jacobin as a list). In this way, the 
+The passed context data is a pointer to the frame stack for that particular thread. The presently executing function/method is always the one at that top of the stack (which is implemented in Jacobin as a list). In this way, the gfunction can access the frame data and also see which function/method called it. 
+
+## Exceptions in gfunctions
+A very few gfunctions actually throw exceptions. These exceptions cannot be processed within the gfunction itself, because it lacks certain features required by exception handling. Among these is a constant pool. As a result, when an exception occurs, the gfunction returns a gfunciton error block:
+```
+type GErrBlk struct {
+	ExceptionType int
+	ErrMsg        string
+}
+```
+The gfunction frame is then popped from the stack. At this point, the frame of the function/method that called the gfunction becomes current and it handles the exception. The exception is identified by an integer, `ExceptionType` pointing to an array of possible exception types (see `JVMexceptionNames []string` in `exceptions.go`) and the error message, if any, is passed through `ErrMsg`.
 
