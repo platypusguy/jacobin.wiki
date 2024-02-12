@@ -25,9 +25,18 @@ When a gfunction is called, Jacobin first looks it up in the MTable. It's found 
 
 ## Getting execution-context data
 
-Because gfunctions are native, they do not have the ability to access Jacobin's internal data items, unless those are specifically passed. However, because we want gfunctions to have the same number of parameters as their JDK counterparts (see `ParamSlots` in previous code), we don't count execution-context data in the parameter list. Rather, if a gfunction requires access to the context data, the boolean `NeedsContext` (which defaults to false) is set to true. When Jacobin is setting up the frame for execution of the gfunction, it checks this flag and if it's set to true, an additional parameter is appended to the array of passed parameters. (see `runGmethod()` in `goFunctionExec.go`) The gfunction know that context data is there because of the flag. 
+Because gfunctions are native, they do not have the ability to access Jacobin's internal data items, unless those are specifically passed to them. If a gfunction requires access to context data, the boolean `NeedsContext` (which defaults to false) is set to true. When Jacobin is setting up the frame for execution of the gfunction, it checks this flag and if it's set to true, an additional parameter is appended to the array of passed parameters. (see `runGmethod()` in `goFunctionExec.go`) The gfunction know that context data is there because it is aware of the flag. 
 
-The passed context data is a pointer to the frame stack for that particular thread. The presently executing function/method is always the one at that top of the stack (which is implemented in Jacobin as a list). In this way, the gfunction can access the frame data and also see which function/method called it. 
+The passed context data is a pointer to the frame stack for that particular thread. The presently executing function/method is always the one at the top of the stack (which is implemented in Jacobin as a list). In this way, the gfunction can access the frame data and also see which function/method called it. 
+
+When functions are invoked by the `INVOKEVIRTUAL` and `INVOKESPECIAL` bytecodes, they are invoked as methods of a particular object. For example, the method `java.lang.String.toUpperCase()` is called on a String object, which is not passed to the method--you will note it is a method that takes no arguments. In Java, this method call would look like:
+```
+    s = "hello, world!";
+    sUpper = s.toUpperCase();
+```
+If `String.toUpperCase()` is a native function (as it is in Jacobin JVM), then it needs to know what object it's being called on. This is done with the use of an object reference, which is a pointer to the instantiated class, here a String. This object reference is passed to the gfunction in `params[0]`.
+
+Note that in the definition of the gfunction (see above), the `ParamSlots` variable contains the number of non-context parameters being passed. This number should match the number of arguments that the equivalent function in the JDK libraries uses. 
 
 ## Exceptions in gfunctions
 A very few gfunctions actually throw exceptions. These exceptions cannot be processed within the gfunction itself, because it lacks certain features required by exception handling. Among these is a constant pool. As a result, when an exception occurs, the gfunction returns a gfunciton error block:
