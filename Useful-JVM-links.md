@@ -12,7 +12,7 @@
 ## JVM Class internals
 [How a loaded class looks inside the JVM](https://hg.openjdk.org/jdk8u/jdk8u/hotspot/file/tip/src/share/vm/oops/instanceKlass.hpp#l43)
 
-[Anatomy of object headers](https://openjdk.org/jeps/450)
+[Anatomy of object headers](https://openjdk.org/jeps/450)`   `[Implementing compressed object headers](https://mail.openjdk.org/pipermail/discuss/2021-March/005737.html)
 
 [Object header: the Mark field (code)](https://hg.openjdk.org/jdk8/jdk8/hotspot/file/87ee5ee27509/src/share/vm/oops/markOop.hpp)
 
