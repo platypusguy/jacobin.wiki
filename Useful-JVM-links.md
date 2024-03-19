@@ -16,6 +16,8 @@
 
 [Object header: the Mark field (code)](https://hg.openjdk.org/jdk8/jdk8/hotspot/file/87ee5ee27509/src/share/vm/oops/markOop.hpp)
 
+[Object header: notes on the hash code](https://wiki.openjdk.org/display/lilliput/Compact+Identity+Hashcode)
+
 ## JVM data items
 [Java types](src/jdk.internal.vm.ci/share/classes/jdk.vm.ci.meta/src/jdk/vm/ci/meta/JavaKind.java)
 
