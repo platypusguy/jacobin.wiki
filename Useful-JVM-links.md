@@ -21,6 +21,8 @@
 ## JVM data items
 [Java types](src/jdk.internal.vm.ci/share/classes/jdk.vm.ci.meta/src/jdk/vm/ci/meta/JavaKind.java)
 
+[Symbolic references for constants; invokedynamic](https://openjdk.org/projects/amber/design-notes/constables)
+
 ## Char sets
 
 [How the JDK chooses char sets](https://github.com/openjdk/jdk/blob/7fc8540907e8e7483ad5729ea416167810aa8747/src/java.base/share/classes/java/nio/charset/Charset.java#L609-L622)
