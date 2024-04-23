@@ -6,7 +6,9 @@
 * Added ATHROW bytecode, handling of uncaught exceptions with source line # (JACOBIN-401, JACOBIN-415)
 
 **v. 0.5.0** Started: 28 Feb 2024
-* Implemented LOOKUPSWITCH bytecode (JACOBIN-471)
+* Implemented LOOKUPSWITCH and TABLESWITCH bytecodes (JACOBIN-471, JACOBIN-484)
+* Implemented WIDE, GOTO_W bytecodes
 * Interning of Java strings (JACOBIN-463)
+* Added lookup of superclass methods in INVOKEVIRTUAL (JACOBIN-438)
 * Implemented java.lang.System.arraycopy method (JACOBIN-476)
 
