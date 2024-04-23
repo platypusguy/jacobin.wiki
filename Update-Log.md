@@ -8,4 +8,5 @@
 **v. 0.5.0** Started: 28 Feb 2024
 * Implemented LOOKUPSWITCH bytecode (JACOBIN-471)
 * Interning of Java strings (JACOBIN-463)
+* Implemented java.lang.System.arraycopy method (JACOBIN-476)
 
