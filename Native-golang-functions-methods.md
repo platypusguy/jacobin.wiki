@@ -49,12 +49,12 @@ Let's summarize this by showing the possible layouts of passed parameters to gfu
 
 
 ## Exceptions in gfunctions
-A very few gfunctions actually throw exceptions. These exceptions cannot be processed within the gfunction itself, because it lacks certain features required by exception handling. Among these is a constant pool. As a result, when an exception occurs, the gfunction returns a gfunciton error block:
+A very few gfunctions actually throw exceptions. These exceptions cannot be processed within the gfunction itself, because it lacks certain features required by exception handling, such as a constant pool. As a result, when an exception occurs, the gfunction returns a gfunciton error block:
 ```
 type GErrBlk struct {
 	ExceptionType int
 	ErrMsg        string
 }
 ```
-The gfunction frame is then popped from the stack. At this point, the frame of the function/method that called the gfunction becomes current and it handles the exception. The exception is identified by an integer, `ExceptionType` pointing to an array of possible exception types (see `JVMexceptionNames []string` in `exceptions.go`) and the error message, if any, is passed through `ErrMsg`.
+The gfunction frame is then popped from the stack. At this point, the frame of the function/method that called the gfunction becomes current and it throws the exception. The exception is identified by an integer, `ExceptionType` pointing to an array of possible exception types (see `JVMexceptionNames []string` in `exceptions.go`) and the error message, if any, is passed through `ErrMsg`. The error message as received by the calling method is divided into two parts: the first part is the name of the gfunction throwing the exception, the second is the actual error message. These are separated by a colon (:). (Note that the error message can contain colons, but the first colon is always the separator between the function name and the actual error message.)
 
