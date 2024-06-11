@@ -11,4 +11,6 @@
 * Interning of Java strings (JACOBIN-463)
 * Added lookup of superclass methods in INVOKEVIRTUAL (JACOBIN-438)
 * Implemented java.lang.System.arraycopy method (JACOBIN-476)
+* Created a uniform way of throwing internal exceptiosn (JACOBIN-495)
+* Simplified the way to call gfunctions (Java functions implemented in golang) (JACOBIN-519)
 
