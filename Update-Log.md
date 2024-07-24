@@ -8,9 +8,10 @@
 **v. 0.5.0** Started: 28 Feb 2024
 * Implemented LOOKUPSWITCH and TABLESWITCH bytecodes (JACOBIN-471, JACOBIN-484)
 * Implemented WIDE, GOTO_W bytecodes (JACOBIN-487, JACOBIN-492)
+* Implemented JSR, JSR_W, and RET bytecodes (JACOBIN-469)
 * Interning of Java strings (JACOBIN-463)
 * Added lookup of superclass methods in INVOKEVIRTUAL (JACOBIN-438)
 * Implemented java.lang.System.arraycopy method (JACOBIN-476)
-* Created a uniform way of throwing internal exceptiosn (JACOBIN-495)
+* Created a uniform way of throwing internal exceptions (JACOBIN-495)
 * Simplified the way to call gfunctions--that is, Java functions implemented in golang (JACOBIN-519)
 
