@@ -14,4 +14,6 @@
 * Implemented java.lang.System.arraycopy method (JACOBIN-476)
 * Created a uniform way of throwing internal exceptions (JACOBIN-495)
 * Simplified the way to call gfunctions--that is, Java functions implemented in golang (JACOBIN-519)
+* Explored using Purego for calling native functions from Jacobin
+* Canonicalized the way methods are descriped internally to Jacobin (JACOBIN-575)
 
