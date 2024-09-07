@@ -1,10 +1,10 @@
-As mentioned in the post about the project's three-year anniversary, one of the biggest (and rather unexpected) challenges of writing a JVM is how many of the JDK library methods are native functions. Calling them from golang is quite a challenge. 
+As mentioned in [the post about the project's three-year anniversary](https://binstock.blogspot.com/2024/09/at-3-year-mark-brief-look-at-history.html), one of the biggest (and rather unexpected) challenges of writing a JVM is how many of the JDK library methods are native functions. Calling them from golang is quite a challenge. 
 
-In the attempt to do this without resorting to writing non-golang code, we've examined CGO and purego and the JDK counterparts of JNI (the Java Native Interface, which is being phased out) and FFM (Foreign Function and Memory, the Java 21 replacement for JNI). @texadactyl has written a lot of code testing these solutions--each of which suffers from an important drawback. 
+In the attempt to do this without resorting to writing non-golang code, we've examined CGO and the excellent [purego](https://github.com/ebitengine/purego) library, as well as the JDK facilities, JNI (the Java Native Interface, which is being phased out) and FFM (Foreign Function and Memory, which is the Java 21 replacement for JNI). [@texadactyl](https://github.com/texadactyl) has written a lot of code testing these solutions--each of which suffers from an important drawback. 
 
 As of v. 0.6.0, we're trying a new approach. (Note: This is experimental and might be discarded. If so, we'll update this page.)
 
-The fundamental problem is that despite the addition of FFM in Java 21, the JDK still relies significantly on JNI to call C based functions. These functions are part of the JDK distribution and located in lib files (for UNIX/Linux-based systems) and DLLs (under Windows). Going through JNI has all the limitations that were articulated in the various JEPs (Java Enhancement Proposals) for replacing it: JNI is very finnicky, very brittle, and poorly documented. 
+The fundamental problem is that despite the addition of FFM in Java 21, the JDK still relies significantly on JNI to call C-based functions. These functions are part of the JDK distribution and located in lib files (for UNIX/Linux-based systems) and DLLs (on Windows). Calling native functions through JNI has all the limitations that were articulated in the various JEPs (Java Enhancement Proposals) for replacing it: JNI is very finnicky, very brittle, and poorly documented. 
 
 
 
