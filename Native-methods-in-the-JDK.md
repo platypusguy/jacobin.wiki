@@ -6,7 +6,7 @@ As of v. 0.6.0, we're trying a new approach. (Note: This is experimental and mig
 
 ## The motivation
 
-The fundamental problem is that despite the addition of FFM in Java 21, the JDK still relies significantly on JNI to call C-based functions. These functions are part of the JDK distribution and located in lib files (for UNIX/Linux-based systems) and DLLs (on Windows). Calling native functions through JNI has all the limitations that were articulated in the various JEPs (Java Enhancement Proposals) for replacing it: JNI is very finnicky, very brittle, and poorly documented.
+The fundamental problem is that despite the addition of FFM in Java 21, the JDK still relies significantly on JNI to call C-based functions. These functions are part of the JDK distribution and located in .so files (for Unix and Linux), .dylib files on MacOS, and .dll files (on Windows). Calling native functions through JNI has all the limitations that were articulated in the various JEPs (Java Enhancement Proposals) for replacing it: JNI is very finnicky, very brittle, and poorly documented.
 
 Until now, we've used gfunctions as a substitute. gfunctions are native functions rewritten in golang that replace native method implementations. This substituion mostly works well, but there are quite a few native methods that are complicated and, frankly, poorly documented so that it's difficult to the replace them with a golang equivalent. In addition, let's not overlook the quantity aspect. The JDK have more than 2,500 methods, many of which are native, and there is little joy in rewriting them all. So, the ability to call the native method directly has considerable appeal.
 
