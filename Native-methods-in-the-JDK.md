@@ -16,21 +16,16 @@ Presently, Jacobin executes two kinds of methods: regular Java methods and gfunc
 
 Our first step is to read the libraries/DLL files and find out which functions they contain. We'll take this data and put it into a .gob file, which is a golang-friendly binary file that go programs can read in. The data will consist of a map whose keys are the function name and the value is the library/DLL file in which it's located. This file will be stored in the directory pointed to in the environmental variable JACOBIN_HOME.
 
-when the first native function needs to execute, it will load the gob file into memory, look up which library contains it, load the library and execute the function. If the gob file does not exist or is for a different version of the JDK, a new gob file will be created and stored in JACOBIN_HOME. (We use a similar technique for looking up standard library methods to determine which jmod file they're stored in. So, this is all familiar ground to us.)
+When the first native function needs to execute, it will load the gob file into memory, look up which library contains it, load the library and execute the function. If the gob file does not exist or is for a different version of the JDK, a new gob file will be created and stored in JACOBIN_HOME. (We use a similar technique for looking up methods in the standard libraries to determine which jmod file they're stored in. So, this is all familiar ground to us.)
 
-Notes on the remaining write up: 
+## Execution
 
-* g functions
-* n functions
-   -- generate gob file indexing native functions to libraries
-   ---- generated the first time Jacobin is run, just like the gob file for the JDK
-   ---- read and loaded into Jacobin, the first time a native functions is called. So, lazy loading.
-   ---- use the same kind of file naming convention use by the JDK library gob file, so that the JDK edition is reflected in the file name
-   -- use n functions only when it's not feasible to use a g function
-   -- avoid n functions as much as possible if they require JNI-specific constructs
-   -- use purego library to call the function
-   -- consider creating purego templates corresponding to, for example, methods that take a string and return a string, take an int and return an int, etc.
-  
+At present, we expect to use the purego library to execute the function from golang. We believe that it will satisfy all our needs except for vararg functions (that is functions with a variable number of arguments), which purego does not support. Because there is a fair amount of ceremony in a purego call, we expect to write a series of templates that, for example, create all the ceremony for a function that takes a string and returns a string, takes two ints and returns a boolean, etc. We'll then mostly invoke the template with the function's name depending on its signature. There will surely be one-off signatures and we'll probably write those out by hand.
+
+## Additional notes
+
+As mentioned earlier, this approach with the gob table and purego is entirely new, although @texadactyl has experience with purego and we both have experience with gob files; so we're hopeful this will work. Above, we implied that due to the large number of native functions, we would benefit from having this solution, rather than rewriting everything by hand. However, this conveys an incomplete picture. Ultimately, we expect that a large percentage of the native functions will indeed be rewritten in golang as gfunctions. This approach has two benefits: 1) calling the functions is easy, 2) it's far easier to debug them in golang than to tunnel through a library to access them and find out why something is not working. However, the proposed scheme above allows us to get code up and running without sidetracking us every time into writing gfunctions. The proposed method will be retained to the extent possible for methods that heavily use JNI conventions. 
+
 
 
 
