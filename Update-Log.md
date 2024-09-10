@@ -18,3 +18,4 @@
 * Canonicalized the way methods are descriped internally to Jacobin (JACOBIN-575)
 
 **v. 0.6.0** Started: 31 Aug 2024
+* Moved to supporting Java 21 (JACOBIN-577)
