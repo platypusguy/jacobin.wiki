@@ -22,6 +22,9 @@
 
 [java.lang.Class definition in JVM Handwriting project](https://github.com/zhanglei86/jvm-handwriting/blob/6774e02ec38fbdeab7ef20fdccfc300f554e74ff/src/jvmgo/rtda/heap/class.go)
 
+### Native JDK function handling
+[JNI Handles, C++](https://github.com/openjdk/jdk/blob/master/src/hotspot/share/runtime/jniHandles.hpp)
+
 ## JVM data items
 [Java types](src/jdk.internal.vm.ci/share/classes/jdk.vm.ci.meta/src/jdk/vm/ci/meta/JavaKind.java)
 
