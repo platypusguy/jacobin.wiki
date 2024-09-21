@@ -18,6 +18,10 @@
 
 [Object header: notes on the hash code](https://wiki.openjdk.org/display/lilliput/Compact+Identity+Hashcode)
 
+[java.lang.Class definition in JDK 21](https://github.com/openjdk/jdk/blob/master/src/java.base/share/classes/java/lang/Class.java)
+
+[java.lang.Class definition in JVM Handwriting project](https://github.com/zhanglei86/jvm-handwriting/blob/6774e02ec38fbdeab7ef20fdccfc300f554e74ff/src/jvmgo/rtda/heap/class.go)
+
 ## JVM data items
 [Java types](src/jdk.internal.vm.ci/share/classes/jdk.vm.ci.meta/src/jdk/vm/ci/meta/JavaKind.java)
 
