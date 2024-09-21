@@ -59,7 +59,7 @@ The sun.jnu.encoding property is set to the same value as file.encoding, except 
 [jdk.misc.Unsafe](https://github.com/openjdk/jdk/blob/master/src/java.base/share/classes/jdk/internal/misc/Unsafe.java)
 
 ## Benchmark suites (for the future)
-[DaCapo JVM tests with apps](https://github.com/dacapobench/dacapobench/releases/tag/23.8-chopin-RC1)
+[DaCapo JVM tests with apps](https://github.com/dacapobench/dacapobench/releases/)
 
 ## Golang
 [Go report card](https://goreportcard.com/report/github.com/platypusguy/jacobin)
