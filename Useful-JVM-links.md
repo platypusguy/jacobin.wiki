@@ -12,7 +12,9 @@
 ## JVM Class internals
 [How a loaded class looks inside the JVM](https://hg.openjdk.org/jdk8u/jdk8u/hotspot/file/tip/src/share/vm/oops/instanceKlass.hpp#l43)
 
-[Anatomy of object headers](https://openjdk.org/jeps/450)`   `[Implementing compressed object headers](https://mail.openjdk.org/pipermail/discuss/2021-March/005737.html)
+[Anatomy of object headers](https://openjdk.org/jeps/450)
+
+[Implementing compressed object headers](https://mail.openjdk.org/pipermail/discuss/2021-March/005737.html)
 
 [Object header: the Mark field (code)](https://hg.openjdk.org/jdk8/jdk8/hotspot/file/87ee5ee27509/src/share/vm/oops/markOop.hpp)
 
@@ -22,8 +24,9 @@
 
 [java.lang.Class definition in JVM Handwriting project](https://github.com/zhanglei86/jvm-handwriting/blob/6774e02ec38fbdeab7ef20fdccfc300f554e74ff/src/jvmgo/rtda/heap/class.go)
 
-### Native JDK function handling
-[JNI Handles, C++](https://github.com/openjdk/jdk/blob/master/src/hotspot/share/runtime/jniHandles.hpp)
+**Native JDK function handling**
+
+[JNI Handles (C++)](https://github.com/openjdk/jdk/blob/master/src/hotspot/share/runtime/jniHandles.hpp)
 
 ## JVM data items
 [Java types](src/jdk.internal.vm.ci/share/classes/jdk.vm.ci.meta/src/jdk/vm/ci/meta/JavaKind.java)
