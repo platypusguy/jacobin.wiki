@@ -9,3 +9,5 @@
 
 ## Jacobin source code
 [Roadmap to Jacobin code base](https://github.com/platypusguy/jacobin/wiki/Roadmap-to-Jacobin-source-code)
+
+[Coding conventions](https://github.com/platypusguy/jacobin/wiki/Coding-conventions)
