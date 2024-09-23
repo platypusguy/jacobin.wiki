@@ -4,7 +4,7 @@
 
 [Why use Go for this project?](http://binstock.blogspot.com/2021/08/a-whole-new-project-jvm.html)
 
-## Inside Jacobin VM (and the Oracle JVM)
+## Inside Jacobin JVM 
 [Handling command-line options](https://github.com/platypusguy/jacobin/wiki/Command-line-Processing)
 
 ## Jacobin source code
