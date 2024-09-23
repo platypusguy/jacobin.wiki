@@ -7,6 +7,8 @@
 ## Inside Jacobin JVM 
 [Handling command-line options](https://github.com/platypusguy/jacobin/wiki/Command-line-Processing)
 
+[Throwing Exceptions and Errors](https://github.com/platypusguy/jacobin/wiki/Throwing-exceptions-and-errors-in-Java) (Implementation notes)
+
 [Executing native methods written in Go](https://github.com/platypusguy/jacobin/wiki/Native-golang-functions-methods)
 
 [Executing the JVM's native methods](https://github.com/platypusguy/jacobin/wiki/Native-methods-in-the-JDK) (Preliminary notes)
