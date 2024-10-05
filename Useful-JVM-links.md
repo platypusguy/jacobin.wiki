@@ -65,3 +65,6 @@ The sun.jnu.encoding property is set to the same value as file.encoding, except 
 
 ## Golang
 [Go report card](https://goreportcard.com/report/github.com/platypusguy/jacobin)
+
+## Related projects by others
+[Ben Evans' partial JVM interpreter (in Rust)](https://github.com/kittylyst/ocelotter)
