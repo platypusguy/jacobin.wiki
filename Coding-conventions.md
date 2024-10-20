@@ -1,5 +1,15 @@
 This page contains coding conventions used in the Jacobin code base. Note that many of these conventions grew organically, as needs became clarified. That means that some early code might not strictly follow the conventions. Bringing such code to our attention is a welcome contribution.
 
+## variable-name and function prefixes
+* `cl` = class (a Java class)
+* `err` = error
+* `ex` or `exc` = exception
+* `f` = file. e.g., `fname` = file name
+* `fr` = frame
+* `fs` = frame stack
+* `kl` = klass (a Jacobin representation of a Java class)
+* `meth` = method
+
 ## error messages
 The convention for error messages is to create them using `fmt.Sprintf()` and then either return them, return them wrapped in an `error`, or display them. The string created by `fmt. Sprintf` is always called `errMsg`.
 
