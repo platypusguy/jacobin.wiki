@@ -1,4 +1,4 @@
-Jacobin contains a tracing facility with a set of independent areas of coverage. Unlike traditional logging functions that are vertical in nature (sever, warning, info, etc.), the jacobin trace subsystem is horizontal in nature. In this way, developers and users can capture activity on one or more a selected subsystems.
+Jacobin contains a tracing facility with a set of independent areas of coverage. Unlike traditional logging functions that are vertical in nature (severe, warning, info, etc.), the jacobin trace subsystem is horizontal in nature. In this way, developers and users can capture activity on one or more a selected subsystems.
 
 To enable tracing, the following keyword parameter is employed:
 ```
