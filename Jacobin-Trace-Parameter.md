@@ -5,7 +5,7 @@ To enable tracing, the following keyword parameter is employed:
 	-trace=<selections>   display selected tracing to the console
                               where the <selections> are one or more of the following separate by commas (,):
 
-                        * init - process initilization
+                        * init - process initialization
                         * cloadi - classloader initialization
                         * inst - bytecode interpreter trace
                         * class - class & method support for the interpreter
@@ -13,5 +13,19 @@ To enable tracing, the following keyword parameter is employed:
 ```
 For example, to trace just the process initialization and the class loader initialization, one would specify the following on the command line:
 ```
-	jacobin -trace=init,cloadi <class or jar file>
+	jacobin -trace=init,cloadi <starting class or jar file>
 ```
+To see a trace of the bytecodes executed and any external methods linked to, one would specify the following on the command line:
+```
+	jacobin -trace=inst <starting class or jar file>
+```
+To add supporting class activity:
+```
+	jacobin -trace=inst,class <starting class or jar file>
+```
+to obtain an even fuller trace of instructions that shows more detail such as constant/variable push and pop in the current frame:
+```
+	jacobin -trace=verbose <starting class or jar file>
+```
+
+
