@@ -27,5 +27,6 @@ An even fuller trace of instructions that shows more detail such as constant/var
 ```
 	jacobin -trace=verbose <starting class or jar file>
 ```
+Note that the latter does not include process or class initialization.
 
 
