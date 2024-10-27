@@ -15,7 +15,7 @@ For example, to trace just the process initialization and the class loader initi
 ```
 	jacobin -trace=init,cloadi <starting class or jar file>
 ```
-To see a trace of the bytecodes executed and any external methods linked to, one would specify the following on the command line:
+To see a trace of the bytecodes executed and and the names of external classes and methods linked to, one would specify the following on the command line:
 ```
 	jacobin -trace=inst <starting class or jar file>
 ```
