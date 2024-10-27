@@ -2,14 +2,13 @@ Jacobin contains a tracing facility with a set of independent areas of coverage.
 
 To enable tracing, the following keyword parameter is employed:
 ```
-	-trace=<selections>   display selected tracing to the console
-                              where the <selections> are one or more of the following separated by commas (,):
-
-                        * init - process initialization
-                        * cloadi - classloader initialization
-                        * inst - bytecode interpreter trace
-                        * class - class & method support for the interpreter
-                        * verbose - inst, class, and more details of the interpreter 
+    -trace=<selections>   display selected tracing to the console
+                          where the <selections> are one or more of the following separated by commas (,):
+                          * init - process initilization
+                          * cloadi - classloader initialization
+                          * inst - bytecode interpreter trace
+                          * class - class & method support for the interpreter
+                          * verbose - inst, class, and more details of the interpreter 
 ```
 For example, to trace just the process initialization and the class loader initialization, one would specify the following on the command line:
 ```
