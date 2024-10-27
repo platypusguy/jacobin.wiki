@@ -19,11 +19,11 @@ To see a trace of the bytecodes executed and and the names of external classes a
 ```
 	jacobin -trace=inst <starting class or jar file>
 ```
-To add supporting class activity:
+Add to this the supporting class activity of the instructional trace:
 ```
 	jacobin -trace=inst,class <starting class or jar file>
 ```
-to obtain an even fuller trace of instructions that shows more detail such as constant/variable push and pop in the current frame:
+An even fuller trace of instructions that shows more detail such as constant/variable push and pop in the current frame:
 ```
 	jacobin -trace=verbose <starting class or jar file>
 ```
