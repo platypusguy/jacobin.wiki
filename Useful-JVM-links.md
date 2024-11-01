@@ -63,6 +63,8 @@ The sun.jnu.encoding property is set to the same value as file.encoding, except 
 
 [Debian Benchmarks Game](https://benchmarksgame-team.pages.debian.net/benchmarksgame/)
 
+[Programming Language Benchmarks](https://programming-language-benchmarks.vercel.app/) Supersedes Debian Benchmarks
+
 ## Golang
 [Go report card](https://goreportcard.com/report/github.com/platypusguy/jacobin)
 
