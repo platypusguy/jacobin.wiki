@@ -20,3 +20,4 @@
 **v. 0.6.0** Started: 31 Aug 2024
 * Moved to supporting Java 21 (JACOBIN-577)
 * Replaced logging system with new simplified, more useful tracing system (JACOBIN-498)
+* Migrated interpreter to new faster, simpler implementation (JACOBIN-592)
