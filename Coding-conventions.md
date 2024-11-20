@@ -5,6 +5,7 @@ This page contains coding conventions used in the Jacobin code base. Note that m
 * `err` = error
 * `ex` or `exc` = exception
 * `f` = file. e.g., `fname` = file name
+* `fld` = field
 * `fr` = frame
 * `fs` = frame stack
 * `kl` = klass (a Jacobin representation of a Java class)
