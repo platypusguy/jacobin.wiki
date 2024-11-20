@@ -21,3 +21,4 @@
 * Moved to supporting Java 21 (JACOBIN-577)
 * Replaced logging system with new simplified, more useful tracing system (JACOBIN-498)
 * Migrated interpreter to new faster, simpler implementation (JACOBIN-592)
+* Added preparation of a loaded class file (JACOBIN-618)
