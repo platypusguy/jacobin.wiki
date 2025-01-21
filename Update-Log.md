@@ -22,3 +22,4 @@
 * Replaced logging system with new simplified, more useful tracing system (JACOBIN-498)
 * Migrated interpreter to new faster, simpler implementation (JACOBIN-592)
 * Added preparation of a loaded class file (JACOBIN-618)
+* Added deeper code-checking (JACOBIN-616)
