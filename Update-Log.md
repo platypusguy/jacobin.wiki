@@ -23,4 +23,6 @@
 * Migrated interpreter to new faster, simpler implementation (JACOBIN-592)
 * Added preparation of a loaded class file (JACOBIN-618)
 * Added deeper code-checking (JACOBIN-616)
+* Created jj framework, which enables a Java program to call Jacobin functions, while doing nothing when running on other JVMs (JACOBIN-626)
 * Migrated to go v. 1.24 (JACOBIN-636)
+
