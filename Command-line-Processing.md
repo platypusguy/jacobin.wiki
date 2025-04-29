@@ -27,3 +27,16 @@ Option processing is done in this package: `com.sun.tools.javac.main.Option`. Th
 A lot of the validation of the options is done [here](https://code.yawk.at/java/11/jdk.compiler/com/sun/tools/javac/main/Arguments.java). 
 
 The normalization of paths and file locations in arguments is done [here](https://code.yawk.at/java/11/jdk.compiler/com/sun/tools/javac/file/Locations.java). As a point of reference regarding the complexity of this work, the latter file consists of more than _2100_ lines.
+
+## Jacobin's CLI Processing
+
+Jacobin attempts to remain close to the syntax used by the OpenJDK JVM, specifically HotSpot. However, Jacobin has its own set of options and switches that it uses. This section discusses their syntax.
+
+* All options begin with a hyphen
+* Options that are normally off are enabled by specifying them on the command-line: -doIt
+* Options that take a value use the = sign: -hypothetical=1024
+* Options that accept a variety of values are separated from the value sequence by a colon; the values are comma-separated: -trace:methods,statics
+* The equivalent of OpenJDK's -XX: experimental options is -JJ: in Jacobin (for Jacobin JVM): -JJ:galt
+
+
+
