@@ -34,8 +34,8 @@ Jacobin attempts to remain close to the syntax used by the OpenJDK JVM, specific
 
 * All options begin with a hyphen
 * Options that are normally off are enabled by specifying them on the command-line: -doIt
-* Options that take a value use the = sign: -hypothetical=1024
-* Options that accept a variety of values are separated from the value sequence by a colon; the values are comma-separated: -trace:methods,statics
+* Options that take a value use a colon, with the exception of options that are ganged together. So: -hypothetical:1024
+* Options that accept multiple values are separated from the values by a colon; the values are comma-separated, if a value itself takes a value, it's specified with an = For example, -trace:methods,statics,maxAlloc=1024m
 * The equivalent of OpenJDK's -XX: experimental options is -JJ: in Jacobin (for Jacobin JVM): -JJ:galt
 
 
