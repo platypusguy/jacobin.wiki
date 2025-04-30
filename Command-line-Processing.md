@@ -30,7 +30,7 @@ The normalization of paths and file locations in arguments is done [here](https:
 
 ## Jacobin's CLI Processing
 
-Jacobin attempts to remain close to the syntax used by the OpenJDK JVM, specifically HotSpot. However, Jacobin has its own set of options and switches that it uses. This section discusses their syntax.
+Jacobin attempts to remain close to the syntax used by the OpenJDK JVM, specifically HotSpot. However, Jacobin also has its own set of options and switches that it uses. This section discusses their syntax.
 
 * All options begin with a hyphen
 * Options that are normally off are enabled by specifying them on the command-line: -doIt
