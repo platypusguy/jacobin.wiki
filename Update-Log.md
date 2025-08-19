@@ -26,5 +26,10 @@
 * Created jj framework, which enables a Java program to call Jacobin functions, while doing nothing when running on other JVMs (JACOBIN-626)
 
 **v. 0.7.0** Started: 28 Feb 2025
+Mostly consolidating and cleaning up the codebase
 * Migrated to go v. 1.24 (JACOBIN-636)
+* Migrated go.mod to its standard location (JACOBIN-767)
+* Completed full implementation of classpath search (JACOBIN-321)
+* Substantial expansion of native implementation of JDK libraries (JACOBIN-769, -770, and many others)
+* Added more than 400 unit tests (JACOBIN-726)
 
