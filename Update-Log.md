@@ -32,7 +32,6 @@
 * Completed full implementation of classpath search (JACOBIN-321)
 * Substantial expansion of native implementation of JDK libraries (JACOBIN-769, -770, and many others)
 * Added more than 500 unit tests (JACOBIN-726)
-* Added initial implementation of threads (JACOBIN-732)
 
 **v. 0.8.0** Started: 31 August 2025
 * Implemented use of java/lang/Thread for the main program thread (JACOBIN-732)
