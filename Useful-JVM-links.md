@@ -59,6 +59,9 @@ The sun.jnu.encoding property is set to the same value as file.encoding, except 
 [jdk.misc.Unsafe](https://github.com/openjdk/jdk/blob/master/src/java.base/share/classes/jdk/internal/misc/Unsafe.java)
 
 ## Benchmark suites (for the future)
+
+[Are we fast yet?](https://github.com/rochus-keller/Are-we-fast-yet)
+
 [DaCapo JVM tests with apps](https://github.com/dacapobench/dacapobench/releases/)
 
 [Debian Benchmarks Game](https://benchmarksgame-team.pages.debian.net/benchmarksgame/)
