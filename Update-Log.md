@@ -35,3 +35,4 @@
 
 **v. 0.8.0** Started: 31 August 2025
 * Implemented use of java/lang/Thread for the main program thread (JACOBIN-732)
+* Made JAR and zip file handling on command line conform tightly to HotSpot (JACOBIN-745)
