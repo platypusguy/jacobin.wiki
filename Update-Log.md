@@ -38,3 +38,4 @@
 * Made JAR and zip file handling on command line conform tightly to JDK/HotSpot (JACOBIN-745)
 * Implemented Java threads via goroutines (JACOBIN-806)
 * Made INVOKEINTERFACE handling conform tightly to the JVM spec (JACOBIN-500)
+* Fuller implementations of MONITORENTER and MONITOREXIT bytecodes--previously minimally implemented (JACOBIN-807)
