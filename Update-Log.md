@@ -39,3 +39,6 @@
 * Implemented Java threads via goroutines (JACOBIN-806)
 * Made INVOKEINTERFACE handling conform tightly to the JVM spec (JACOBIN-500)
 * Fuller implementations of MONITORENTER and MONITOREXIT bytecodes--previously minimally implemented (JACOBIN-807)
+
+**v. 0.9.0** Started: 28 Feb 2026
+* Migrated to go v. 1.26.x (JACOBIN-863)
