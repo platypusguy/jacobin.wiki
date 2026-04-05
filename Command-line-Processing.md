@@ -38,5 +38,7 @@ Jacobin attempts to remain close to the syntax used by the OpenJDK JVM, specific
 * Options that accept multiple values are separated from the values by a colon; the values are comma-separated, if a value itself takes a value, it's specified with an = For example, -trace:methods,statics,maxAlloc=1024m
 * The equivalent of OpenJDK's -XX: experimental options is -JJ: in Jacobin (for Jacobin JVM): -JJ:galt
 
+For a list of Jacobin's unique command-line options, especially for tracing, look [here](https://github.com/platypusguy/jacobin/wiki/Differences-from-the-Hotspot-JVM-and-the-OpenJDK)
+
 
 
