@@ -1,7 +1,15 @@
 ## Command line:
 
-* Syntax for running a JAR file is the same. 
-* Syntax for running a class: the file requires the .class extension. For example: `jacobin main.class` Benefit: you can run any class from any directory (whereas the JDK requires a specific directory for the class file. Not Jacobin.)
+* Syntax for running a JAR or ZIP file is the same. 
+* Syntax for running a class: the same as HotSpot
+* Syntax for various traces are substantially different:
+  * -trace:check shows the results of code checking of executed non-JDK classes
+  * -trace:class shows data on the loading of classes 
+  * -trace:cloadi shows data on classloader intialization
+  * -trace:init shows data on process intialization
+  * -trace:inst shows data on every executed instruction, including class, method, instruction and contents of op stack
+  * -trace:verbose shows data from inst and class options above, plus some additional data
+* -strictJDK presents exception and error literals that duplicate closely their HotSpot equivalents. Use only if you need close fidelity on error messages, otherwise, Jacobin error messages tend to be more detailed.
 
 ## Libraries:
 
