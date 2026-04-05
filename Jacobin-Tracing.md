@@ -4,6 +4,7 @@ To enable tracing, the following keyword parameter is employed:
 ```
     -trace=<selections>   display selected tracing to the console
                           where the <selections> are one or more of the following separated by commas (,):
+                          * check - results of code validation for non-JDK classes
                           * init - process initilization
                           * cloadi - classloader initialization
                           * inst - bytecode interpreter trace
