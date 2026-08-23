@@ -11,6 +11,9 @@
   * -trace:verbose shows data from inst and class options above, plus some additional data
 * -strictJDK presents exception and error literals that duplicate closely their HotSpot equivalents. Use only if you need close fidelity on error messages, otherwise, Jacobin error messages tend to be more detailed.
 
+In HotSpot, command-line options that use the -XX: prefix indicate experimental features that might be of value to the user. We use the same convention. Here are Jacobin's experimental options:
+* -XX:-cacheMethods disables method caching, which is enabled by default. Using this option will slow program execution
+
 ## Libraries:
 
 In the `printf()` family of functions, (`printf`, `sprintf`, etc.), the escape for bytes (`%b` or `%B`) are not presently supported. 
