@@ -44,3 +44,4 @@
 * Migrated to go v. 1.26.x (JACOBIN-863)
 * Expanded LDC instruction to work with static synchronized methods (JACOBIN-878)
 * Moved java/lang/Class instances into the metadata for the loaded class (JACOBIN-886)
+* Implemented method caching for INVOKEVIRTUAL and INVOKESTATIC (JACOBIN-742)
