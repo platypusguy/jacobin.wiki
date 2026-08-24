@@ -101,7 +101,8 @@ If the method being called is a Java-style function (the majority of cases), a n
 
 Jacobin does handle exceptions in conformance with the HotSpot JVM. 
 
-&#10066; Implement invokedynamic\ bytecode instruction
+&#10066; Implement invokedynamic bytecode instruction
+
 &#10066; Implement annotations
 
 ## Testing
