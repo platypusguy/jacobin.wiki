@@ -1,6 +1,6 @@
-This is a roadmap to the source code for Jacobin as of August 2026. (The symbol &#10066; indicates work to be done)
+This is a roadmap to the source code of the Jacobin JVM project. (The symbol &#10066; indicates work to be done)
 
-The JVM consists of a handful of fundamental parts:
+The JVM consists of several subsytems:
 * a command-line parser
 * a classloader
 * an execution engine
@@ -115,13 +115,13 @@ From the very start, Jacobin has aimed for super-high reliability. It's goal is 
 * MacOS (arm/Apple silicon)
 
 Beyond the unit tests are Jacobin's integration tests, which test a run of Jacobin against a single Java class. These tests are located in the 
-[`wholeClassTests`](https://github.com/platypusguy/jacobin/tree/main/src/wholeClassTests) module. They rely on an executable version of Jacobin being located in the `\src` directory, which is called as a spawned process. These tests typically run Jacobin several times against a given class file found in the [`testdata`](https://github.com/platypusguy/jacobin/tree/main/testdata) folder. The source code for those Java classes is included as a comment in the test. For example, [`Hello3_test.go`](https://github.com/platypusguy/jacobin/blob/main/src/wholeClassTests/Hello3_test.go) runs Jacobin against the class [`Hello3.class`](https://github.com/platypusguy/jacobin/blob/main/testdata/Hello3.class) in `\testclass`. The Java source code for `Hello3.class` is found in the comments in [`Hello3_test.go`](https://github.com/platypusguy/jacobin/blob/main/src/wholeClassTests/Hello3_test.go). On each test run, different logging levels are set, and the data and output are verified. These tests take a long time to run. To run the Jacobin tests without running these integration tests, use the `-short` option on the command line. (Note that `-short` is an option in the [standard go test framework](https://pkg.go.dev/testing).) For example:
+[`wholeClassTests`](https://github.com/platypusguy/jacobin/tree/main/src/wholeClassTests) module. They rely on an executable version of Jacobin being located in the `\src` directory, which is called as a spawned process. These tests typically run Jacobin several times against a given class file found in the [`testdata`](https://github.com/platypusguy/jacobin/tree/main/testdata) folder. The source code for those Java classes is included as a comment in the test. For example, [`Hello3_test.go`](https://github.com/platypusguy/jacobin/blob/main/src/wholeClassTests/Hello3_test.go) runs Jacobin against the class [`Hello3.class`](https://github.com/platypusguy/jacobin/blob/main/testdata/Hello3.class) in `\testclass`. The Java source code for `Hello3.class` is found in the comments in [`Hello3_test.go`](https://github.com/platypusguy/jacobin/blob/main/src/wholeClassTests/Hello3_test.go).
 
-`go test -short .\...`
+A much more substantial end-to-end suite of tests is [Jacotest](https://github.com/texadactyl/jacotest.go), which consists of nearly 300 tests that run complex classes that exercise different parts of Java. Jacotest was developed and is maintained by Richard Elkins (@texadactyl on Github).
 
 Eventually, Jacobin will be tested against standard JVM test suites, likely starting with the [Malva test suite](https://github.com/jatovm/malva), [Eclipse Aqavit](https://projects.eclipse.org/projects/adoptium.aqavit) and progressing to the Oracle TCK test suites. 
 
-[Note: this description is accurate as of March 2022.]
+[Note: this description is accurate as of August 2026.]
 
 
 
