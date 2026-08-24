@@ -14,10 +14,7 @@ Jacobin handles a subset of the JVM's command-line options. Currently, it accept
 
 The initial handling of the command-line interface (CLI) is in [`jvm/cli.go`](https://github.com/platypusguy/jacobin/blob/main/src/jvm/cli.go) The parsing of JVM options and setting of corresponding switches is done in [`jvm/option_table_loader.go`](https://github.com/platypusguy/jacobin/blob/main/src/jvm/option_table_loader.go). This file loads a table with all JVM options that Jacobin responds to and for each entry includes a first-class function that is executed when the option is specified. Instructions int option_table_loader.go explain how to add switches when they are supported in Jacobin. 
 
-&#10066; Jacobin expects a class name to end in .class, whereas the OpenJDK JVM expects no extension. Follow the JVM convention. (required)\   
-&#10066; Support for JAR (and EAR, WAR) files. (required)\
-&#10066; Support for the -cp and -classpath options (required)\
-&#10066; Separate parsing routines for switches that begin with the `-X:` and `-XX:` prefixes (not urgent)
+As does HotSpot, Jacobin handles execution of class, JAR, EAR, WAR, and zip files. 
 
 ## Classloader
 A classloader consists of a utility that parses a class file into useful fields, does some format checking, and places the parsed and checked data into the method area of the JVM. Jacobin's classloading is done in the [`classloader`](https://github.com/platypusguy/jacobin/tree/main/src/classloader) module. The heavy lifting is done by [`classloader.go`](https://github.com/platypusguy/jacobin/blob/main/src/classloader/classloader.go), which begins with many of the data structures used in classloading and then has a variety of different functions for loading a class. The most important of these is `loadClassFromFile()`. 
@@ -39,12 +36,6 @@ Several class-file attributes of at present secondary importance are not parsed.
 
 The format-checking performed by the Jacobin classloader both exceeds the JVM spec in some ways and is incomplete in other ways. The goal of format checking is to make sure that the class file has not been accidentally altered. It's an integrity check done by validating data fields against each other, validating sequences of items, data ranges, etc. It's required of all classes. _Validation_, in JVM terms, is a separate process that entails more advanced checking to make sure that there is no malicious insertion of code. Per the JVM spec, class files are validated at various points in the initialization process (except for classes taken from the JDK/JRE, which are presumed to not be malicious.) Jacobin presently does very few of these checks and assumes any class it executes is legitimate. 
 
-
-&#10066; pre-load classes from Java SDK, rather than from unzipped classes in `JACOBIN_HOME` (required). This will also close 
-[GitHub issue #7](https://github.com/platypusguy/jacobin/issues/7)\
-&#10066; parse all remaining class and method attributes (eventually, not a priority)\
-&#10066; plan out the extent to which initialization, linking, and preparation steps need to be done and how to best sequence them (priority)
-
 ### Java classes implemented in go
 
 The classloader contains several Java classes that have been partially implemented in go. For example, 
@@ -58,12 +49,6 @@ The use of go-style substitutes for Java functions should also have performance 
 
 Note that this MTable is JVM-wide: all executed functions are cached in it. This is _not_ how the MTable is usually implemented. More commonly, it's a per-class structure holding the functions addresses for that class _and_ for all the methods in that class's superclasses. This form of the MTable enables a look up of all possible methods a class can execute without forcing the engine to climb the hierarchy of superclasses. 
 
-Eventually, when the class-specific MTable equivalent is added to Jacobin, it might make sense to get rid of the present MTable setup. It's not clear what exactly should be done and what the performance impacts are/would be. This will need to be addressed when handling task 
-[JACOBIN-120](https://jacobin.myjetbrains.com/youtrack/issue/JACOBIN-120) (calling a superclass method), but it might well deserve its own entry in the task list. 
-
-&#10066; Design per-class MTables when implementing calls to superclass methods\
-&#10066; Decide what to about the two kinds of MTables\
-&#10066; If the universal MTable model is retained, consider preloading all the main() class's methods into it, per [`JACOBIN-121`](https://jacobin.myjetbrains.com/youtrack/issue/JACOBIN-121)
  
 ## Execution engine
 
@@ -113,9 +98,7 @@ If the method being called is a Java-style function (the majority of cases), the
 
 At present, Jacobin does not handle exceptions, so execution proceeds safely and predictably as described here. Test program `Hello3.java` is a proof of concept of multiple levels of method calls. 
 
-&#10066; Implement invokespecial\
-&#10066; Implement remaining bytecodes\
-&#10066; Implement exceptions
+&#10066; Implement invokedynamic\
 
 ## Testing
 From the very start, Jacobin has aimed for super-high reliability. It's goal is to fail only ways the OpenJDK would fail. Consequently, it has a large testbed, currently at 2x the size of the codebase. In all the modules, there are go's unit test files, which end with the `_test.go` suffix. Some of these files are fairly substantial. For example, 
