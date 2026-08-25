@@ -39,20 +39,15 @@ Methods are complex attributes in Java. They are parsed by `ParseMethods()` in
 Several class-file attributes of at present secondary importance are not parsed. These include attributes relating to annotations, modules, and packages.
  
 
-### Java classes implemented in go
+### gfunctions: Java classes implemented in go
 
-The classloader contains several Java classes that have been implemented in go. For example, 
-[`javaPrintStream.go`](https://github.com/platypusguy/jacobin/blob/main/src/classloader/javaIoPrintStream.go) These classes are explained here. When developing a JVM from scratch, it's beneficial to implement some Java classes in the development language. For example, println() in Java is a complex set of operations. Because an incipient JVM engine might not have all the capabilities to perform these operations, yet still want to print messages to the console, it's customary to write `println()` in the JVM implementation language. This was done in `javaPrintStream.go`, which implements various forms of `println()`. The comments in that file explain the way this is implemented.
+As discussed in the previous section, Java classes implemented in go are referred to as _gfunctions_. (They would normally be called _native_ functions, but that is a term of art in Java, with a different meaning.) 
 
-The Java classes implemented in go are referred to as _gfunctions_. (They would normally be called _native_ functions, but that is a term of art in Java, with a different meaning. 
+gfunctions are loaded into Jacobin's [method table](https://github.com/platypusguy/jacobin/blob/main/src/classloader/mTable.go) (generally referred to as the MTable, or MT). The MTable is part of the execution engine but is in the `classloader` package due to circularity constraints in go. The MTable holds the name of a function in fully qualified form (e.g., `java/lang/System.currentTimeMillis()J`), a pointer to the function body, and a flag stating whether the function is Java method or gfunction. The first time a function is searched for by Jacobin, a pointer to it is placed in the MTable. On future look-ups, Jacobin checks the MTable first before undertaking the slower search through the class data, superclasses, etc. Because the engine _always_ checks the MTable for a method, inserting the gfunctions into it guarantees that they, rather than their Java counterparts, will always be executed.
 
-Go-style functions are loaded into Jacobin's [method table](https://github.com/platypusguy/jacobin/blob/main/src/classloader/mTable.go) (generally referred to as the MTable, or MT). The call to load the MTable with the go-style functions is made from the `StartExec()` function, which is where the actual bytecode execution begins. This is located in the `jvm` package in [`run.go`](https://github.com/platypusguy/jacobin/blob/main/src/jvm/run.go). The MTable is part of the execution engine but is in the `classloader` package due to dependency requirements that go imposes. The MTable holds the name of a function in fully qualified form (e.g., `java/lang/System.currentTimeMillis()J`), a pointer to the function body, and a flag stating whether the function is Java method or gfunction. The first time a function is searched for by the execution engine, a pointer to it is placed in the MTable. On future look-ups, the engine checks the MTable first before doing the slower search through the class data, superclasses, etc. Because the engine _always_ checks the MTable for a method, inserting the gfunctions into it guarantees that they, rather than their Java counterparts, will always be executed.
+Note that the MTable is JVM-wide: all executed functions are cached in it. This is not how the MTable is implemented in HotSpot. There the method table is a per-class structure holding the functions addresses for that class _and_ for all the methods in that class's superclasses. 
 
-The use of gfunctions in lieu of Java functions should also have performance benefits--in essence, it acts as a method cache--and so it's likely to continue in use even after the initial stages of Jacobin are complete.
-
-Note that this MTable is JVM-wide: all executed functions are cached in it. This is _not_ how the MTable is implemented in HotSpot. There the method table is a per-class structure holding the functions addresses for that class _and_ for all the methods in that class's superclasses. 
-
-Jacobin also makes use of a method cache. The two primary instructions for calling methods are invokevirtual and invokestatic. When these call a method they look up the definition of the method in the class's constant pool. From that definition, they find the method either in the method table or in a search of the classes, superclasses, and any associated interfaces. The second time a method is called, its entry in the method table is stored in a method cache and the data in the class's constant pool is updated to point to the cache entry. This significantly improves execution times in method execution. 
+Jacobin also makes use of a method cache. The two primary instructions for calling methods in Java are `invokevirtual` and `invokestatic`. When they call a method, they look up the definition of the method in the class's constant pool. From that definition, they find the method either in the MTable or via a search of the classes, superclasses, and any associated interfaces. The second time a method is called, its entry in the MTable is stored in a method cache and the data in the class's constant pool is updated to point to the cache entry. This significantly improves execution times in method execution. 
 
  
 ## Execution engine
@@ -65,11 +60,10 @@ In Jacobin, the execution engine's parts (except for the MTable) are primarily i
 [`frames`](https://github.com/platypusguy/jacobin/tree/main/src/frames) module.
 
 ### Threads
-Threads are simple data structures, defined in [`jvmThread.go`](https://github.com/platypusguy/jacobin/blob/main/src/thread/jvmThread.go) containing a few fields of metadata and a pointer to the frame stack, known as the JVM stack. Threads are created and then added to the a linked list of threads `globals.Threads` in [`globals.go`](https://github.com/platypusguy/jacobin/blob/main/src/globals/globals.go) in the [`globals`](https://github.com/platypusguy/jacobin/tree/main/src/globals) module, which is simply a repository for select global data. The `MainThread` (the one with the `main()` method is created in the `StartExec()` function in 
-[`jvm\run.go`](https://github.com/platypusguy/jacobin/blob/main/src/jvm/run.go).
+Threads are simple data structures, defined in [`jvmThread.go`](https://github.com/platypusguy/jacobin/blob/main/src/thread/jvmThread.go) containing a few fields of metadata and a pointer to the frame stack, known as the JVM stack. Threads are created and then added to the a linked list of threads `globals.Threads` in [`globals.go`](https://github.com/platypusguy/jacobin/blob/main/src/globals/globals.go) in the [`globals`](https://github.com/platypusguy/jacobin/tree/main/src/globals) module, which is simply a repository for select global data. 
 
 ### Frames
-Frames are data structures, defined in [`frames.go`](https://github.com/platypusguy/jacobin/blob/main/src/frames/frames.go). They contain all the needed execution environment for the present executing method. In addition to expected metadata (thread number, method name, pointer to the CP for this class, etc.), a frame contains the local variables, the operand stack, and the program counter (PC), which contains the location of the currently executing bytecode. 
+Frames are data structures, defined in [`frames.go`](https://github.com/platypusguy/jacobin/blob/main/src/frames/frames.go). They contain all the needed execution environment for the present executing method. In addition to expected metadata (thread number, method name, pointer to the CP for this class, etc.), a frame contains the local variables, the operand stack, and the program counter (PC), which counter holding the index of the currently executing bytecode instruction. 
 
 The local variables and the nodes of the operand stack in Jacobin are all 64 bits wide. Using 64 bits avoids some complexities. For example, all primitives as well as pointers to objects can fit in the same-sized value. One size fits all, making many operations straightforward; for example, passing arguments to methods: In the handling of gfunctions, the functions are passed an array of 64-bit values (which can be zero-sized if there are no arguments to pass in). 
 
@@ -81,23 +75,20 @@ The frame stack is not implemented as a stack, but as a linked list. The current
 
 ### Bytecode execution
 
-When a method is loaded into a frame, bytecodes are executed sequentially unless there are jump instructions. The execution is done via a dispatch table in `runFrame()` in [`jvm\run.go`](https://github.com/platypusguy/jacobin/blob/main/src/jvm/run.go) with one method pointer for every bytecode instruction. These operations are largely unremarkable, except for method invocation. 
+When a method is loaded into a frame, bytecodes are executed sequentially unless there are jump instructions. The execution is done via a dispatch table in `interpret()` in [`jvm\run.go`](https://github.com/platypusguy/jacobin/blob/main/src/jvm/interpret.go), which contains a method pointer for every bytecode instruction. These operations are largely unremarkable, except for method invocation. 
 
-When a method is invoked (see `invokestatic` or `invokevirtual` bytecodes), the method is looked up in the MTable. If it's a go-style function, `runGmethod()` in [`goFunctionExect.go`](https://github.com/platypusguy/jacobin/blob/main/src/jvm/goFunctionExec.go) is called. This creates a new frame for the function, pushes it onto the frame stack, and begins execution of the go-style function. This execution is still done via the `runFrame()` method, which identifies the frame as pertaining to a go-style function and calls `runGframe()` in 
-[`goFunctionExect.go`](https://github.com/platypusguy/jacobin/blob/main/src/jvm/goFunctionExec.go). It returns any return value from the called function and an error code. 
+When a method is invoked (see `invokestatic` or `invokevirtual` bytecodes), the method is looked up in the MTable. If it's a go-style function, `runGmethod()` in [`goFunctionExect.go`](https://github.com/platypusguy/jacobin/blob/main/src/jvm/goFunctionExec.go) is called. Jacobin then creates a new frame for the method, pushes the frame onto the frame stack, and begins execution of the method. This execution is still done via the `interpret()` method
 
-If the function returns a value, it is place on the operand stack of the calling function. This is done in `runFrame()`. Essentially, the code reaches into the next lowest frame in the frame stack and places the returned value on the operand stack. This is done with this code (where `fs` is the frame stack):
+If the function returns a value, it is place on the operand stack of the calling function. Essentially, the code reaches into the next lowest frame in the frame stack and places the returned value on the operand stack. This is done with this code (where `fs` is the frame stack):
 
 `if retval != nil {`\
   `  f = fs.Front().Next().Value.(*frames.Frame)`\
   `  push(f, retval.(int64))`\
 `}`
 
-Note the benefit of normalizing values to 64 bits. Java functions (and hence gfunctions) can return at most one value. By having all values normalized to 64 bits, any returned value can be pushed without regard to its type.
+Note the benefit of normalizing values to 64 bits. Java functions (and hence gfunctions too) can return at most one value. By having all values normalized to 64 bits, any returned value can be pushed without regard to its type.
  
-At present, all gfunctions are _terminal_ functions, in that they do not call other JVM-based functions, whether Java-style functions or go-style. So, when the gfunction returns, the frame is popped off the stack and processing resumes at the next bytecode after the original method call in `runFrame()`. 
-
-If the method being called is a Java-style function (the majority of cases), a new frame is created and any passed-in arguments are popped off the operand stack of the calling function and placed into the called method's local variables. `runFrame()` is then called (this is a recursive call) and frame handling as well as returned variables are handled as they are with go-style functions described above.
+At present, almost all gfunctions are _terminal_ functions, in that they do not call other JVM-based functions, whether Java-style functions or go-style. When a method returns and any return value has been placed on the caller's op stack, the frame is popped off the frame stack, and processing resumes at the next bytecode after the original method call. 
 
 Jacobin does handle exceptions in conformance with the HotSpot JVM. 
 
