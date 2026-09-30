@@ -41,7 +41,12 @@
 * Fuller implementations of MONITORENTER and MONITOREXIT bytecodes--previously minimally implemented (JACOBIN-807)
 
 **v. 0.9.0** Started: 28 Feb 2026
-* Migrated to go v. 1.26.x (JACOBIN-863)
+* Migrated to golang v. 1.26.x (JACOBIN-863)
 * Expanded LDC instruction to work with static synchronized methods (JACOBIN-878)
 * Moved java/lang/Class instances into the metadata for the loaded class (JACOBIN-886)
 * Implemented method caching for INVOKEVIRTUAL and INVOKESTATIC (JACOBIN-742)
+
+**v. 0.9.1** Started: 31 Aug 2026
+* Migrated to golang v. 1.27.x (JACOBIN-979)
+* Greatly expanded support for locking on multithreaded code
+
