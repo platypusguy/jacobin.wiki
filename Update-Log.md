@@ -49,4 +49,5 @@
 **v. 0.9.1** Started: 31 Aug 2026
 * Migrated to golang v. 1.27.x (JACOBIN-979)
 * Greatly expanded support for locking on multithreaded code
+* Added display of stats at program end. Use the -trace:stats CLI option (JACOBIN-971)
 
