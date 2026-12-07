@@ -46,8 +46,12 @@
 * Moved java/lang/Class instances into the metadata for the loaded class (JACOBIN-886)
 * Implemented method caching for INVOKEVIRTUAL and INVOKESTATIC (JACOBIN-742)
 
-**v. 0.9.1** Started: 31 Aug 2026
+**v. 0.9.100 ** Started: 31 Aug 2026
 * Migrated to golang v. 1.27.x (JACOBIN-979)
 * Greatly expanded support for locking on multithreaded code
 * Added display of stats at program end. Use the -trace:stats CLI option (JACOBIN-971)
+
+**v. 0.9.200 ** Started 1 Dec 2026
+* Conversion of op stack operands to new non-interface format (JACOBIN-1018)
+* Conversion of arithmetic bytecode instructions to in-place operations (JACOBIN-1019)
 
